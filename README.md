@@ -19,7 +19,6 @@ I build systems that act on their own: browser agents that navigate and decide, 
 | 🌐 Portfolio | [d3vilsnare3.com](https://d3vilsnare3.com) |
 | 💼 Work GitHub | [@G0vind-ae](https://github.com/G0vind-ae) |
 | 🔗 LinkedIn | [linkedin.com/in/devilasenare](https://www.linkedin.com/in/devilasenare) |
-| ✍️ Blog | [medium.com/@thewholeworldfun](https://medium.com/@thewholeworldfun) |
 | ✉️ Email | govindpradeep1998@gmail.com |
 
 > This is my **personal** account. Professional work lives under [@G0vind-ae](https://github.com/G0vind-ae).
