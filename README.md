@@ -19,34 +19,64 @@
 
 ## `$ cat intro.txt`
 
-I build systems that act on their own: browser agents that navigate and decide, computer-vision models that catch what a human would miss, and pipelines that turn repetitive manual work into something that runs itself. About 7 years in automation and applied AI.
+I build **autonomous systems that run in production**, not demos: browser agents that navigate and decide, computer-vision models that catch what a human would miss, and pipelines that turn manual work into something that runs itself. About 7 years in automation and applied AI.
 
 > *Maybe I'm lazy, but that's exactly what made me automate everything.*
 
-## `$ ls skills/`
+---
 
-<table>
-<tr>
-<td><b>AI and LLMs</b></td>
-<td>AWS Bedrock · Hugging Face · Fine-tuned LLaMA · RAG · Rasa · DialogFlow</td>
-</tr>
-<tr>
-<td><b>Vision and ML</b></td>
-<td>Keras · TensorFlow · ONNX Runtime · CoreML · Object detection</td>
-</tr>
-<tr>
-<td><b>Browser automation</b></td>
-<td>Playwright · Selenium · Chrome extensions · CDP</td>
-</tr>
-<tr>
-<td><b>Cloud and backend</b></td>
-<td>AWS Lambda · DynamoDB · S3 · EC2 · Flask · Express · Docker</td>
-</tr>
-<tr>
-<td><b>Mobile and on-device</b></td>
-<td>SwiftUI · On-device inference</td>
-</tr>
-</table>
+## 🧠 What I actually do
+
+- 🏗️ Own automation and AI systems end to end, from architecture to production
+- 🤖 Build agents that run unattended and recover on their own
+- 👥 Lead a team of annotators and build the tooling they use daily
+- 📱 Ship models on-device (iOS) as well as in the cloud
+
+---
+
+## 🏆 Highlights
+
+| | |
+|---|---|
+| 🎯 **Club-speed error** | cut from **20.5 → 1.99 km/h** with three neural nets trained on ~2.4M rows |
+| 🎥 **Shot quality control** | **86% recall** on ball-impact detection, with an annotated review video in ~16s |
+| 🕸️ **Scraping fleet** | **22,000+ records** from 5 platforms via production scrapers |
+| 🤝 **Network automator** | **1,541 items** processed at **98.8% success** |
+| ⚡ **Serverless pipeline** | **9 AWS Lambda functions** from ingest to scoring, reporting and alerts |
+| 🏆 **Tournament data agent** | **178 tournaments** extracted, including from image flyers |
+
+---
+
+## 🧪 Selected projects
+
+**🍛 Thali: AI meal planner (iOS and Android)**
+- Meal log → coaching → ordering via Swiggy and Instamart
+- Serverless AWS backend: Cognito, API Gateway, Lambda, DynamoDB, Bedrock
+- 1.0 submitted for App Store review
+
+**🤝 Marketplace Negotiation Agent**
+- Capture → price → negotiate, in parallel and unattended
+
+**🎥 Sports Capture Quality Control**
+- Parameter checks, then CNN/ONNX visual verification with an AI fallback
+- Renders an annotated video for human review
+
+**⛳ Launch Monitor ML Suite**
+- Collect → engineer features → train → ship to iOS via CoreML
+
+More write-ups on the [portfolio](https://d3vilsnare3.com).
+
+---
+
+## 🛠️ Tech stack
+
+**Languages** · Python · JavaScript · Swift · SQL
+
+**AI and ML** · AWS Bedrock · Hugging Face · Fine-tuned LLaMA · RAG · Keras · TensorFlow · ONNX · CoreML
+
+**Automation** · Playwright · Selenium · Chrome extensions · CDP
+
+**Backend and cloud** · AWS Lambda · DynamoDB · S3 · EC2 · Flask · Express · Docker
 
 <p>
 <img src="https://skillicons.dev/icons?i=python,js,nodejs,tensorflow,keras,aws,docker,flask,express,swift,git,linux,selenium&theme=dark" alt="Tech stack icons"/>
@@ -70,6 +100,8 @@ I build systems that act on their own: browser agents that navigate and decide, 
 
 > This is my **personal** account. Professional work lives under [@G0vind-ae](https://github.com/G0vind-ae).
 
-<sub>Off the clock: reading, and Dota 2 as `devilsnare`.</sub>
+### 💡 Fun fact
+
+I automate things because I would rather not do them twice. Off the clock: reading, and Dota 2 as `devilsnare`.
 
 <img src="https://capsule-render.vercel.app/api?type=waving&height=90&color=0:30363d,100:0d1117&section=footer" width="100%" alt=""/>
