@@ -1,4 +1,4 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&height=180&color=0:0d1117,100:30363d&text=Govind%20Pradeep&fontColor=ffffff&fontSize=46&fontAlignY=38&desc=Automation%20%26%20AI%20systems%20engineer&descAlignY=60&descSize=18" alt="Govind Pradeep banner" width="100%"/>
+![Govind Pradeep](https://capsule-render.vercel.app/api?type=waving&height=180&color=0d1117&text=Govind%20Pradeep&fontColor=ffffff&fontSize=46&desc=Automation%20and%20AI%20systems%20engineer&descSize=18)
 
 <div align="center">
 
@@ -104,4 +104,4 @@ More write-ups on the [portfolio](https://d3vilsnare3.com).
 
 I automate things because I would rather not do them twice. Off the clock: reading, and Dota 2 as `devilsnare`.
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=90&color=0:30363d,100:0d1117&section=footer" width="100%" alt=""/>
+![](https://capsule-render.vercel.app/api?type=waving&height=90&color=0d1117&section=footer)
