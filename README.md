@@ -1,4 +1,4 @@
-![Govind Pradeep](https://capsule-render.vercel.app/api?type=waving&height=180&color=0d1117&text=Govind%20Pradeep&fontColor=ffffff&fontSize=46&desc=Automation%20and%20AI%20systems%20engineer&descSize=18)
+![Govind Pradeep](https://capsule-render.vercel.app/api?type=waving&height=180&color=0d1117&text=Govind%20Pradeep&fontColor=ffffff&fontSize=46&fontAlignY=36&descAlignY=62&desc=Automation%20and%20AI%20systems%20engineer&descSize=18)
 
 <div align="center">
 
@@ -80,13 +80,6 @@ More write-ups on the [portfolio](https://d3vilsnare3.com).
 
 <p>
 <img src="https://skillicons.dev/icons?i=python,js,nodejs,tensorflow,keras,aws,docker,flask,express,swift,git,linux,selenium&theme=dark" alt="Tech stack icons"/>
-</p>
-
-## `$ git stats`
-
-<p>
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=D3vilsnar3&show_icons=true&hide_border=true&bg_color=0d1117&title_color=ffffff&text_color=c9d1d9&icon_color=8b949e&count_private=true" alt="GitHub stats"/>
-<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=D3vilsnar3&layout=compact&hide_border=true&bg_color=0d1117&title_color=ffffff&text_color=c9d1d9&langs_count=6" alt="Top languages"/>
 </p>
 
 ## `$ cat contact.txt`
