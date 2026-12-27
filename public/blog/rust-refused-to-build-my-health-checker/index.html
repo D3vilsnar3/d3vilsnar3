@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rust refused to build my homelab health checker — Govind Pradeep</title>
+<meta name="description" content="A 60-line health checker for my homelab never compiled the way I first wrote it. What the compiler caught, where Rust earns its keep, and where I would still reach for Python." />
+<link rel="canonical" href="https://blog.d3vilsnar3.com/rust-refused-to-build-my-health-checker/" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#222124">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="inner">
+
+<canvas id="particles" aria-hidden="true"></canvas>
+<canvas id="asteroids" aria-hidden="true"></canvas>
+
+
+<header class="topbar">
+  <a href="/" class="topbar-name" id="replayIntro"><span>Govind Pradeep</span></a>
+  <div class="topbar-right">
+    <a class="topbar-cta" href="/contact/">contact me</a>
+    <button type="button" class="hamburger" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<nav class="nav-menu" id="navMenu" aria-label="Sections" hidden>
+  <div class="nav-inner">
+  <div class="nav-main">
+  <a href="/capabilities/">capabilities</a>
+  <a href="/systems/">systems</a>
+  <a href="/experience/">experience</a>
+  <a href="/about/">about</a>
+  <a href="https://blog.d3vilsnar3.com/" class="is-active">blog</a>
+  <a href="/contact/">contact</a>
+  <a class="nav-cta" href="/book">let's talk for 30m</a>
+    <span class="theme-toggle" role="group" aria-label="Theme">
+      <span class="dim">theme:</span>
+      <button type="button" class="theme-opt" data-theme-choice="dark">dark</button>
+      <button type="button" class="theme-opt" data-theme-choice="light">light</button>
+    </span>
+  </div>
+  <div class="nav-side">
+    <p class="nav-side-title">quick links</p>
+    <a href="https://www.linkedin.com/in/devilasenare/" target="_blank" rel="noopener noreferrer">linkedin <span class="ext" aria-hidden="true">-&gt;</span></a>
+    <a href="https://github.com/D3vilsnar3" target="_blank" rel="noopener noreferrer">github <span class="ext" aria-hidden="true">-&gt;</span></a>
+    <a href="/resume/Govind_Pradeep_Resume.pdf" download>resume <span class="ext" aria-hidden="true">pdf</span></a>
+  </div>
+  </div>
+</nav>
+
+<main id="top">
+<p class="cmd backlink"><a href="/"><span class="back-arrow" aria-hidden="true">&#8592;</span><span class="prompt">$</span> cd ..<span class="dim"> # back to the blog</span></a></p>
+
+  <section class="block" id="rust-refused-to-build-my-health-checker">
+<p class="entry-head"><span class="tag tag-ok">[post]</span> <span class="path">2026-12-28</span></p>
+    <h1 class="page-title">Rust refused to build my homelab health checker</h1>
+<figure class="post-figure"><img src="header.jpg" alt="Six threads from a home server pass through a brass gate while a tangled knot is held back" loading="lazy"></figure>
+<p class="entry-body">I run a small homelab: Jellyfin, qBittorrent, Seerr, Radarr, Sonarr and Prowlarr. I wanted one script that checks all six and exits non-zero if any are down. A job like that usually ends up as Python or shell, so I wrote it in Rust to see what the extra effort buys.</p>
+<p class="entry-body">The first version I wrote never built, and that taught me more about Rust than a benchmark would have.</p>
+<h2 class="post-h">The error</h2>
+<p class="entry-body">The script checks the six services in parallel, one thread each. The obvious way is to give every thread access to one shared list and let each push its result onto it. That's what I wrote.</p>
+<pre class="code"><code></code></pre>
+<p class="entry-body">error[E0382]: use of moved value: <code>results</code>   value moved into closure here, in previous iteration of loop</p>
+<pre class="code"><code></code></pre>
+<p class="entry-body">Most languages would let that compile. Several threads would write to the same list, and some day a result would go missing and I'd have no idea why. Rust wouldn't build it. The fix was to have each thread send its result back over a channel while the main thread collects them. That version compiled and reported on all six services.</p>
+<h2 class="post-h">Why that matters</h2>
+<p class="entry-body">Rust enforces one rule at compile time: data can be shared or changed, never both at once, and every value has exactly one owner. There's no garbage collector, so nothing cleans up behind your back at runtime. The compiler does the checking before the program exists.</p>
+<p class="entry-body">Memory bugs and data races hurt the most in systems code because they're intermittent. The program works until the one run where it doesn't. I'd rather see that failure as a red error in my terminal than as a mystery at 3am in production.</p>
+<h2 class="post-h">What Rust is being used for</h2>
+<p class="entry-body">I'm not the first to notice. Linux 7.4 added more than 17,000 lines of new Rust (<a href="https://www.phoronix.com/news/Linux-7.4-Rust" target="_blank" rel="noopener noreferrer">Phoronix</a>) to a kernel that has been C for decades. GitHub says it moved the Copilot agent runtime to 832,378 lines of production Rust (<a href="https://blog.github.com/ai-and-ml/generative-ai/migrating-the-github-copilot-runtime-to-rust-using-copilot/" target="_blank" rel="noopener noreferrer">GitHub</a>). The Register reports Rust is now a canonical internal language at Microsoft, used in over 100 repositories (<a href="https://www.theregister.com/devops/2026/09/11/microsoft-anoints-rust-as-a-tier-1-internal-language/5295732" target="_blank" rel="noopener noreferrer">The Register</a>).</p>
+<p class="entry-body">The concurrency rule keeps getting extended. Rust 1.101 added a <code>SyncView</code> wrapper, and the release notes say "no runtime cost is required to ensure that the messages are received from only one thread, because the compiler proves this at compile time" (<a href="https://blog.rust-lang.org/2026/12/24/Rust-1.101.0" target="_blank" rel="noopener noreferrer">Rust blog</a>).</p>
+<h2 class="post-h">When I'd reach for it</h2>
+<p class="entry-body">I'd use Rust for code that parses untrusted input, for services that run for months and fail under load, and for anything that can't afford a garbage collector, like embedded work. A tool I want to ship as a single file is a good fit as well. Linux and GitHub both moved one piece at a time, and I'd do the same.</p>
+<h2 class="post-h">When I wouldn't</h2>
+<p class="entry-body">For a one-off script I'd still pick Python or shell. The health checker is about 60 lines, and a quick script like that gains little from the extra strictness. I'd also skip Rust for a prototype whose requirements keep changing, because the compiler gets in the way while you're still working out what you're building. The borrow checker takes time to learn, and sometimes you're sure the code is fine and have to work out why it disagrees. GitHub's write-up lists dozens of regressions from its port, all fixed by mid-September, so rewriting working code is its own project.</p>
+<p class="entry-body">Rust won't help with a wrong requirement or a bad algorithm either. It only stops memory errors and data races.</p>
+<h2 class="post-h">What I took from it</h2>
+<p class="entry-body">After one 60-line script, I'd use Rust where a memory bug would be a security hole or a concurrency bug would be miserable to track down, and keep Python or shell for the rest.</p>
+    <p class="entry-metric"># rust, software-engineering, homelab · 3 min read</p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span>&copy; 2026 Govind Pradeep</span>
+</footer>
+
+<script src="/js/particles.js"></script>
+<script src="/js/asteroids.js"></script>
+<script src="/js/cursor.js"></script>
+<script src="/js/reveal.js"></script>
+<script src="/script.js"></script>
+</body>
+</html>

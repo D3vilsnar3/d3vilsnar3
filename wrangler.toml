@@ -1,7 +1,12 @@
 name = "d3vilsnar3"
+main = "src/worker.js"
 compatibility_date = "2026-09-06"
 
-# Static-asset-only Worker: no server code, Cloudflare just serves the
-# contents of public/ (the built portfolio site) from its edge network.
+# Static assets from public/. The worker runs first so it can map
+# blog.d3vilsnar3.com onto public/blog/ (see src/worker.js). The custom domain
+# itself is added in the Cloudflare dashboard (Workers > d3vilsnar3 > Settings
+# > Domains & Routes), not here.
 [assets]
 directory = "./public"
+binding = "ASSETS"
+run_worker_first = true

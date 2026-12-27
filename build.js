@@ -132,7 +132,8 @@ function nav(currentSlug) {
   const items = PAGES.filter((p) => p.nav)
     .map((p) => {
       const active = p.slug === currentSlug ? ' class="is-active"' : "";
-      return `  <a href="${href(p.slug)}"${active}>${p.nav}</a>`;
+      const link = p.slug === "blog" ? BLOG_URL : href(p.slug);
+      return `  <a href="${link}"${active}>${p.nav}</a>`;
     })
     .join("\n");
   return `${items}
@@ -141,6 +142,65 @@ function nav(currentSlug) {
 
 function sectionWrap(id, body, attrs = "") {
   return `  <section class="block" id="${id}"${attrs}>\n${body}\n  </section>`;
+}
+
+/* ---- blog: markdown posts in src/posts/<slug>/index.md ---- */
+const BLOG_URL = "https://blog.d3vilsnar3.com/";
+const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+function inline(t) {
+  const codes = [];
+  t = t.replace(/`([^`]+)`/g, (_, c) => { codes.push(esc(c)); return `\u0000${codes.length - 1}\u0000`; });
+  t = esc(t)
+    .replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" loading="lazy">')
+    .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[\s(])\*([^*]+)\*/g, "$1<em>$2</em>");
+  return t.replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${codes[i]}</code>`);
+}
+
+function markdown(md) {
+  const out = [];
+  const blocks = md.replace(/\r/g, "").split(/\n(?=```)|(?<=```)\n/);
+  for (const chunk of blocks) {
+    if (chunk.startsWith("```")) {
+      out.push(`<pre class="code"><code>${esc(chunk.replace(/^```.*\n/, "").replace(/\n?```$/, ""))}</code></pre>`);
+      continue;
+    }
+    for (const para of chunk.split(/\n{2,}/)) {
+      const t = para.trim();
+      if (!t) continue;
+      if (/^## /.test(t)) out.push(`<h2 class="post-h">${inline(t.slice(3))}</h2>`);
+      else if (/^!\[[^\]]*\]\([^)]+\)$/.test(t)) out.push(`<figure class="post-figure">${inline(t)}</figure>`);
+      else if (/^(- .*\n?)+$/.test(t)) out.push(`<ul class="entry-points">${t.split("\n").map((l) => `<li>${inline(l.slice(2))}</li>`).join("")}</ul>`);
+      else out.push(`<p class="entry-body">${inline(t.replace(/\n/g, " "))}</p>`);
+    }
+  }
+  return out.join("\n");
+}
+
+function loadPosts() {
+  const dir = path.join(__dirname, "src", "posts");
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir)
+    .filter((d) => fs.existsSync(path.join(dir, d, "index.md")))
+    .map((d) => {
+      const raw = fs.readFileSync(path.join(dir, d, "index.md"), "utf8");
+      const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+      const meta = Object.fromEntries(m[1].split("\n").map((l) => [l.slice(0, l.indexOf(":")).trim(), l.slice(l.indexOf(":") + 1).trim()]));
+      const body = m[2].trim();
+      return { dir: d, slug: meta.slug || d, ...meta, body, words: body.split(/\s+/).length };
+    })
+    .sort((a, b) => b.date.localeCompare(a.date));
+}
+const POSTS = loadPosts();
+
+function postListing() {
+  return POSTS.map((p) => `      <article class="entry">
+        <p class="entry-head"><span class="tag tag-ok">[post]</span> <a class="entry-link path" href="${BLOG_URL}${p.slug}/">${esc(p.title)}</a></p>
+        <p class="entry-body">${esc(p.summary)}</p>
+        <p class="entry-metric"># ${p.date} · ${Math.max(1, Math.round(p.words / 220))} min read</p>
+      </article>`).join("\n");
 }
 
 function layout(page, body) {
@@ -154,7 +214,7 @@ function layout(page, body) {
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>${page.title}</title>
 <meta name="description" content="${page.desc}" />
-<link rel="canonical" href="https://d3vilsnar3.com${urlPath}" />
+<link rel="canonical" href="${page.canonical || `https://d3vilsnar3.com${urlPath}`}" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -222,7 +282,7 @@ ${page.icon ? '<script src="/js/project-icons.js"></script>\n' : ""}<script src=
 }
 
 const read = (file) =>
-  fs.readFileSync(path.join(SRC, file), "utf8").replace(/\s+$/, "");
+  fs.readFileSync(path.join(SRC, file), "utf8").replace(/\s+$/, "").replace("<!--POSTS-->", postListing());
 
 let built = 0;
 for (const page of PAGES) {
@@ -242,6 +302,7 @@ for (const page of PAGES) {
                      .replace("</h2>", "</h1>")
     );
   }
+  if (page.slug === "blog") { page.canonical = BLOG_URL; page.backHref = "https://d3vilsnar3.com/"; }
   const dir = page.slug === "" ? OUT : path.join(OUT, page.slug);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "index.html"), layout(page, body));
@@ -276,9 +337,36 @@ ${writeup}
   built++;
 }
 
+/* ---- one page per blog post, at /blog/<slug>/ (served as blog.d3vilsnar3.com/<slug>/) ---- */
+for (const post of POSTS) {
+  const srcDir = path.join(__dirname, "src", "posts", post.dir);
+  const outDir = path.join(OUT, "blog", post.slug);
+  fs.mkdirSync(outDir, { recursive: true });
+  for (const f of fs.readdirSync(srcDir).filter((f) => f !== "index.md")) fs.copyFileSync(path.join(srcDir, f), path.join(outDir, f));
+  const body = sectionWrap(post.slug, `<p class="entry-head"><span class="tag tag-ok">[post]</span> <span class="path">${post.date}</span></p>
+    <h1 class="page-title">${esc(post.title)}</h1>
+${markdown(post.body)}
+    <p class="entry-metric"># ${post.tags} · ${Math.max(1, Math.round(post.words / 220))} min read</p>`);
+  const postPage = { slug: post.slug, urlPath: `/blog/${post.slug}/`, canonical: `${BLOG_URL}${post.slug}/`, navSlug: "blog",
+    backHref: "/", backLabel: "back to the blog", title: `${post.title} — ${NAME}`, desc: post.summary };
+  fs.writeFileSync(path.join(outDir, "index.html"), layout(postPage, body));
+  console.log(`  /blog/${post.slug}/`.padEnd(18) + ` <- src/posts/${post.dir}/index.md`);
+  built++;
+}
+
+const todayBlog = new Date().toISOString().slice(0, 10);
+fs.writeFileSync(path.join(OUT, "blog", "sitemap.xml"),
+`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>${BLOG_URL}</loc><lastmod>${todayBlog}</lastmod><priority>0.8</priority></url>
+${POSTS.map((p) => `  <url><loc>${BLOG_URL}${p.slug}/</loc><lastmod>${p.date}</lastmod><priority>0.6</priority></url>`).join("\n")}
+</urlset>
+`);
+fs.writeFileSync(path.join(OUT, "blog", "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${BLOG_URL}sitemap.xml\n`);
+
 /* ---- sitemap + robots, so search engines can find every page ---- */
 const today = new Date().toISOString().slice(0, 10);
-const urls = PAGES.map((p) => `  <url>
+const urls = PAGES.filter((p) => p.slug !== "blog").map((p) => `  <url>
     <loc>https://d3vilsnar3.com${href(p.slug)}</loc>
     <lastmod>${today}</lastmod>
     <priority>${p.slug === "" ? "1.0" : "0.8"}</priority>
@@ -301,7 +389,7 @@ Allow: /
 
 Sitemap: https://d3vilsnar3.com/sitemap.xml
 `);
-console.log("  /sitemap.xml     (" + (PAGES.length + PROJECTS.length) + " urls)");
+console.log("  /sitemap.xml     (" + (PAGES.length - 1 + PROJECTS.length) + " urls)");
 console.log("  /robots.txt");
 
 console.log(`\nbuilt ${built} pages into public/`);

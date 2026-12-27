@@ -1180,3 +1180,11 @@ html[data-snap] :is(#hero, #capabilities, #systems, #experience, #about, #blog, 
   .topbar-logo { width: 20px; height: 20px; }
   .topbar-name { gap: 8px; }
 }
+
+/* ---- blog posts ---- */
+.post-h { font-size: 20px; margin: 38px 0 12px; font-weight: 600; }
+.post-figure { margin: 22px 0 26px; }
+.post-figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border, #3a393d); border-radius: 4px; }
+pre.code { margin: 18px 0 22px; padding: 14px 16px; overflow-x: auto; font-size: 14px; line-height: 1.5; background: rgba(255,255,255,0.04); border: 1px solid var(--border, #3a393d); border-radius: 4px; }
+pre.code code, .entry-body code { font-family: ui-monospace, "JetBrains Mono", Menlo, monospace; }
+.entry-body code { font-size: 0.92em; padding: 1px 5px; background: rgba(255,255,255,0.06); border-radius: 3px; }
