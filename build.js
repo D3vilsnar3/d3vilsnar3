@@ -170,7 +170,8 @@ function markdown(md) {
     for (const para of chunk.split(/\n{2,}/)) {
       const t = para.trim();
       if (!t) continue;
-      if (/^## /.test(t)) out.push(`<h2 class="post-h">${inline(t.slice(3))}</h2>`);
+      if (/^### /.test(t)) out.push(`<h3 class="post-h post-h3">${inline(t.slice(4))}</h3>`);
+      else if (/^## /.test(t)) out.push(`<h2 class="post-h">${inline(t.slice(3))}</h2>`);
       else if (/^!\[[^\]]*\]\([^)]+\)$/.test(t)) out.push(`<figure class="post-figure">${inline(t)}</figure>`);
       else if (/^(- .*\n?)+$/.test(t)) out.push(`<ul class="entry-points">${t.split("\n").map((l) => `<li>${inline(l.slice(2))}</li>`).join("")}</ul>`);
       else out.push(`<p class="entry-body">${inline(t.replace(/\n/g, " "))}</p>`);
