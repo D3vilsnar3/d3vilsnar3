@@ -2,5 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://blog.d3vilsnar3.com/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://blog.d3vilsnar3.com/rust-refused-to-build-my-health-checker/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://blog.d3vilsnar3.com/why-a-homelab-matters-now/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://blog.d3vilsnar3.com/how-i-created-my-first-discord-bot/</loc><lastmod>2020</lastmod><priority>0.6</priority></url>
 </urlset>
