@@ -532,3 +532,9 @@ body.menu-open{overflow:hidden}
 .ld-bar i{display:block;height:100%;background:var(--fg);transform:scaleX(0);transform-origin:left;will-change:transform}
 .ld-row{align-self:stretch;display:flex;justify-content:space-between;align-items:baseline}
 #ldPct{font:400 11px var(--mono);letter-spacing:.15em;color:var(--dim);font-variant-numeric:tabular-nums}
+
+/* ── About: plexus fidget on the right ── */
+.about-grid{grid-template-columns:minmax(0,1.3fr) minmax(260px,1fr);gap:40px;align-items:start}
+.fidget.fidget-about{position:sticky;top:88px;margin:0}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr}.fidget.fidget-about{position:static;max-width:420px}}
+.fidget-about .fidget-screen{aspect-ratio:4/3}

@@ -597,6 +597,13 @@ function aboutBlock(raw) {
       </div>
       <div class="about-grid">
         <div class="proj-body">${raw}</div>
+        <aside class="fidget fidget-about" aria-label="Interactive node toy">
+          <div class="fig-bar"><span><b>plexus.sys</b> fidget</span><span>move · click</span></div>
+          <div class="fidget-screen" data-art="plexus" data-seed="4">
+            <span class="fidget-anno tl">pointer = probe</span>
+            <span class="fidget-anno br">click = scatter</span>
+          </div>
+        </aside>
       </div>`;
 }
 function buildAboutPage() {
@@ -608,6 +615,13 @@ function buildAboutPage() {
       </div>
       <div class="about-grid">
         <div class="proj-body">${raw}</div>
+        <aside class="fidget fidget-about" aria-label="Interactive node toy">
+          <div class="fig-bar"><span><b>plexus.sys</b> fidget</span><span>move · click</span></div>
+          <div class="fidget-screen" data-art="plexus" data-seed="4">
+            <span class="fidget-anno tl">pointer = probe</span>
+            <span class="fidget-anno br">click = scatter</span>
+          </div>
+        </aside>
       </div>`, "short", { figs:false });
   return shell(`About — ${NAME}`, "About Govind Pradeep.", body, { backHref:"/", backLabel:"home" });
 }
