@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Building a website takes an afternoon now. Finishing one still takes taste. — Govind Pradeep</title>
+<meta name="description" content="MCP connections and skills made the first version of a site cheap. The last 20% still depends on experience and taste." />
+<link rel="canonical" href="https://blog.d3vilsnar3.com/building-a-website-is-easy-now/" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#222124">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="inner">
+
+<canvas id="particles" aria-hidden="true"></canvas>
+<canvas id="asteroids" aria-hidden="true"></canvas>
+
+
+<header class="topbar">
+  <a href="/" class="topbar-name" id="replayIntro"><span>Govind Pradeep</span></a>
+  <div class="topbar-right">
+    <a class="topbar-cta" href="/contact/">contact me</a>
+    <button type="button" class="hamburger" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<nav class="nav-menu" id="navMenu" aria-label="Sections" hidden>
+  <div class="nav-inner">
+  <div class="nav-main">
+  <a href="/capabilities/">capabilities</a>
+  <a href="/systems/">systems</a>
+  <a href="/experience/">experience</a>
+  <a href="/about/">about</a>
+  <a href="https://blog.d3vilsnar3.com/" class="is-active">blog</a>
+  <a href="/contact/">contact</a>
+  <a class="nav-cta" href="/book">let's talk for 30m</a>
+    <span class="theme-toggle" role="group" aria-label="Theme">
+      <span class="dim">theme:</span>
+      <button type="button" class="theme-opt" data-theme-choice="dark">dark</button>
+      <button type="button" class="theme-opt" data-theme-choice="light">light</button>
+    </span>
+  </div>
+  <div class="nav-side">
+    <p class="nav-side-title">quick links</p>
+    <a href="https://www.linkedin.com/in/devilasenare/" target="_blank" rel="noopener noreferrer">linkedin <span class="ext" aria-hidden="true">-&gt;</span></a>
+    <a href="https://github.com/D3vilsnar3" target="_blank" rel="noopener noreferrer">github <span class="ext" aria-hidden="true">-&gt;</span></a>
+    <a href="/resume/Govind_Pradeep_Resume.pdf" download>resume <span class="ext" aria-hidden="true">pdf</span></a>
+  </div>
+  </div>
+</nav>
+
+<main id="top">
+<p class="cmd backlink"><a href="/"><span class="back-arrow" aria-hidden="true">&#8592;</span><span class="prompt">$</span> cd ..<span class="dim"> # back to the blog</span></a></p>
+
+  <section class="block" id="building-a-website-is-easy-now">
+<p class="entry-head"><span class="tag tag-ok">[post]</span> <span class="path">2026-12-29</span></p>
+    <h1 class="page-title">Building a website takes an afternoon now. Finishing one still takes taste.</h1>
+<p class="entry-body">I came to know about this while building my company website and my portfolio website. Both had a working first version far sooner than I expected, and both then took much longer to get right than that first version suggested. That gap is what this post is about.</p>
+<figure class="post-figure"><img src="build-scaffold.jpg" alt="A multi-storey building wrapped in orange scaffolding" loading="lazy"></figure>
+<p class="entry-body"><em>Scaffolding gets a building up fast, but nobody mistakes it for the finished building. Photo: Davide Comunian on <a href="https://www.pexels.com/photo/scaffolded-building-under-construction-outdoors-31865990/" target="_blank" rel="noopener noreferrer">Pexels</a>, free to use under the Pexels license.</em></p>
+<h2 class="post-h">Why the first version is so cheap now</h2>
+<p class="entry-body">Two pieces of plumbing changed what an AI assistant can do for you.</p>
+<p class="entry-body">The first is MCP, the Model Context Protocol. Anthropic <a href="https://www.anthropic.com/news/model-context-protocol" target="_blank" rel="noopener noreferrer">open-sourced it</a> as a standard way to connect assistants to the places where your data and tools live. The project's own documentation calls it <a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener noreferrer">a USB-C port for AI applications</a>. Its examples include generating a whole web app from a Figma design. Before MCP, every tool needed its own custom integration. Now a design tool, a file system, a deploy service and a component library can all plug into the same assistant.</p>
+<p class="entry-body">The second is skills. A skill is a folder with a <code>SKILL.md</code> file that teaches an agent one task, plus any scripts or reference material it needs. Anthropic <a href="https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills" target="_blank" rel="noopener noreferrer">introduced them in October 2025</a> and in October 2026 <a href="https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation" target="_blank" rel="noopener noreferrer">donated the standard to the Agentic AI Foundation</a>. By that announcement more than 70 agent platforms supported it, and about a million skills had been published. A skill that carries design rules, accessibility checks or a house style is just a text file you can read, edit and share.</p>
+<p class="entry-body">Put those together and the loop is short. You describe the site, the assistant pulls in the connections it needs, a skill nudges it toward decent layout, and a page exists. What used to be a week of setup and boilerplate is a conversation.</p>
+<h2 class="post-h">What the first version looks like</h2>
+<p class="entry-body">Fast, and also familiar. Generated sites converge on one look, and people have started measuring it. Adrian Krebs scored 1,590 Show HN landing pages against 16 recognisable AI design patterns, and <a href="https://www.developersdigest.tech/blog/ai-design-slop-and-how-to-spot-it" target="_blank" rel="noopener noreferrer">as summarised by Developers Digest</a>, 22% showed four or more and another 32% showed two or three. A separate <a href="https://www.vladz.ai/buzz/what-ai-slop-actually-looks-like-across-4-frontier-models" target="_blank" rel="noopener noreferrer">test of 149 sites generated by nine models</a> with no design hints found stacked frosted-glass cards on 58% of pages, plus invented placeholder names and dead <code>#</code> links on 15%.</p>
+<p class="entry-body">The defaults are fine. They are also the same defaults everyone else's assistant reaches for, which is why a site built on them says little about the person or company behind it.</p>
+<figure class="post-figure"><img src="build-website.jpg" alt="A monitor showing a grid of web page layouts in a design tool" loading="lazy"></figure>
+<p class="entry-body"><em>Photo: Tranmautritam on <a href="https://www.pexels.com/photo/full-frame-shot-of-computer-326514/" target="_blank" rel="noopener noreferrer">Pexels</a>, free to use under the Pexels license.</em></p>
+<h2 class="post-h">What the last 20% needs</h2>
+<p class="entry-body">The last stretch is where my time went, and none of it was typing code.</p>
+<ul class="entry-points"><li><strong>Deciding what to leave out.</strong> An assistant will add a section if you ask, and it will add one if you don't. Knowing that a page is better with three blocks than seven comes from having shipped pages that failed.</li><li><strong>Checking the details.</strong> The same 149-site test found missing meta descriptions on 28% of pages. Broken links, unclear contrast and slow images are easy to miss when the screenshot looks right.</li><li><strong>Having an opinion.</strong> A skill can encode rules such as spacing and type scale. It cannot decide that your company should feel calm and your portfolio should feel loud. That choice is yours, and you only get to it after you have looked at enough work to know what you like.</li><li><strong>Writing the words.</strong> Generated copy reads like generated copy. Placeholder personas and vague headlines are the quickest way for a visitor to stop trusting a page.</li></ul>
+<p class="entry-body">Experience also tells you when the tool is wrong. A first pass looks finished, so the temptation is to ship it. The person who has been burned by an inaccessible form or a layout that breaks at one width knows to check.</p>
+<h2 class="post-h">If you're starting</h2>
+<p class="entry-body">Start with the assistant and let it build the rough version, because that is the cheapest way to find out what you want. Then treat the output as a draft from a fast junior who has never met your customers. Rewrite the headline, replace the stock structure with one that fits your content, and open the page on a phone, with the keyboard only, and on a slow connection. Each of those checks takes minutes, and each one finds something the first pass missed.</p>
+<h2 class="post-h">Where that leaves me</h2>
+<p class="entry-body">Building got cheaper by a lot, and I would not go back. The connections and skills do real work, and an afternoon is enough to have something live. But a site that anyone can have in an afternoon is also a site that anyone can have, so the part that sets yours apart moves to judgment and taste. Those still come from practice, and a good skill file is a record of someone else's practice that you can borrow while you build your own.</p>
+    <p class="entry-metric"># web, ai, mcp, design · 4 min read</p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span>&copy; 2026 Govind Pradeep</span>
+</footer>
+
+<script src="/js/particles.js"></script>
+<script src="/js/asteroids.js"></script>
+<script src="/js/cursor.js"></script>
+<script src="/js/reveal.js"></script>
+<script src="/script.js"></script>
+</body>
+</html>
