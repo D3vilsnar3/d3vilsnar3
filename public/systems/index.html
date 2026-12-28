@@ -1,269 +1,347 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Systems — Govind Pradeep</title>
-<meta name="description" content="Autonomous agents, production computer-vision pipelines and scraping systems, built end to end and run in production." />
-<link rel="canonical" href="https://d3vilsnar3.com/systems/" />
+<meta name="description" content="All systems built by Govind Pradeep.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#050505">
+<script>(function(){var t=null;try{t=new URLSearchParams(location.search).get('theme')}catch(e){}if(t!=='light'&&t!=='dark'){try{t=localStorage.getItem('d3-theme')}catch(e){}}if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t)})();</script>
+<link rel="stylesheet" href="/draft-styles.css?v=my7s400l">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
-<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#222124">
-<link rel="stylesheet" href="/styles.css">
 </head>
-<body data-page="inner">
+<body>
+<div id="loader" aria-hidden="true"><div class="ld-box"><img src="/img/loader.gif?v=my7s400l" alt="" onerror="this.parentNode.classList.add('nogif');this.remove()"><span class="ld-txt">loading<i>.</i><i>.</i><i>.</i></span></div></div>
+<script>try{if(sessionStorage.getItem('d3-replay'))sessionStorage.removeItem('d3-replay');else if(sessionStorage.getItem('d3-loaded'))document.documentElement.classList.add('ld-skip')}catch(e){}</script>
 
-<canvas id="particles" aria-hidden="true"></canvas>
-<canvas id="asteroids" aria-hidden="true"></canvas>
-
-
-<header class="topbar">
-  <a href="/" class="topbar-name" id="replayIntro"><span>Govind Pradeep</span></a>
-  <div class="topbar-right">
-    <a class="topbar-cta" href="/contact/">contact me</a>
-    <button type="button" class="hamburger" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
-      <span></span><span></span><span></span>
-    </button>
+<nav class="topnav">
+  <a href="/" class="logo">Govind Pradeep</a>
+  <div class="links">
+    <a href="/">home</a>
+    <a href="/systems/">systems</a>
+    <a href="/capabilities/">capabilities</a>
+    <a href="/experience/">experience</a>
+    <a href="/about/">about</a>
+    <a href="/blog/">blog</a>
+    <a href="/contact/" class="cta">contact</a>
   </div>
-</header>
-
-<nav class="nav-menu" id="navMenu" aria-label="Sections" hidden>
-  <div class="nav-inner">
-  <div class="nav-main">
-  <a href="/capabilities/">capabilities</a>
-  <a href="/systems/" class="is-active">systems</a>
-  <a href="/experience/">experience</a>
-  <a href="/about/">about</a>
-  <a href="https://blog.d3vilsnar3.com/">blog</a>
-  <a href="/contact/">contact</a>
-  <a class="nav-cta" href="/book">let's talk for 30m</a>
-    <span class="theme-toggle" role="group" aria-label="Theme">
-      <span class="dim">theme:</span>
-      <button type="button" class="theme-opt" data-theme-choice="dark">dark</button>
-      <button type="button" class="theme-opt" data-theme-choice="light">light</button>
-    </span>
-  </div>
-  <div class="nav-side">
-    <p class="nav-side-title">quick links</p>
-    <a href="https://www.linkedin.com/in/devilasenare/" target="_blank" rel="noopener noreferrer">linkedin <span class="ext" aria-hidden="true">-&gt;</span></a>
-    <a href="https://github.com/D3vilsnar3" target="_blank" rel="noopener noreferrer">github <span class="ext" aria-hidden="true">-&gt;</span></a>
-    <a href="/resume/Govind_Pradeep_Resume.pdf" download>resume <span class="ext" aria-hidden="true">pdf</span></a>
-  </div>
+  <div class="nav-ctrl">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark mode"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <button class="hamburger" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
-<main id="top">
-<p class="cmd backlink"><a href="/#systems"><span class="back-arrow" aria-hidden="true">&#8592;</span><span class="prompt">$</span> cd ..<span class="dim"> # back to the home page</span></a></p>
+<div class="sec short"><div class="wrap"><p class="backlink"><a href="/"><span class="arrow">←</span> home</a></p></div></div>
 
-  <section class="block" id="systems">
-<p class="cmd"><span class="prompt">$</span> ps aux --systems</p>
-    <h1 class="page-title">Systems I've built</h1>
-    <p class="section-note"># ten systems, live or run to completion — not demos</p>
+<section class="sec short" id="systems">
+    <div class="grain"></div>
+    <div class="wrap">
 
-    <div class="listing">
-
-      <article class="entry" id="thali">
-        <p class="entry-head"><span class="tag tag-warn">[wip]</span> <span class="path"><a class="entry-link" href="/systems/thali/">Thali</a></span></p>
-        <p class="pipeline">Natural-language meal log <span class="arrow">-&gt;</span> AI coaching <span class="arrow">-&gt;</span> Order through Swiggy &amp; Instamart</p>
-        <p class="entry-body">A SwiftUI iOS and Kotlin/Compose Android meal planner and calorie
-        tracker. 1.0 is submitted for App Store review. Full write-up and screens live on its
-        own site —
-        <a href="https://thali.asimovx.com" target="_blank" rel="noopener noreferrer">thali.asimovx.com</a>.</p>
-        <p class="entry-metric"># iOS &amp; Android, submitted for App Store review</p>
-      </article>
-
-      <article class="entry" id="marketplace-negotiation-agent">
-        <p class="entry-head"><span class="tag tag-ok">[ok]</span> <span class="path"><a class="entry-link" href="/systems/marketplace-negotiation-agent/">Marketplace Negotiation Agent</a></span></p>
-        <p class="pipeline">Capture listing <span class="arrow">-&gt;</span> Vision model prices it <span class="arrow">-&gt;</span> Negotiates autonomously</p>
-        <p class="entry-body">A browser extension plus a local server drives an operator's own
-        authenticated session on a large consumer marketplace: assesses item condition from
-        photos, prices accordingly, then negotiates with sellers autonomously — with rate-limit
-        detection and messaging guards built after real incidents, not speculative edge cases.</p>
-        <p class="entry-metric"># runs continuously on a cloud instance, negotiating in parallel</p>
-      </article>
-
-      <article class="entry" id="sports-capture-quality-control">
-        <p class="entry-head"><span class="tag tag-ok">[ok]</span> <span class="path"><a class="entry-link" href="/systems/sports-capture-quality-control/">Sports Capture Quality Control</a></span></p>
-        <p class="pipeline">Device upload <span class="arrow">-&gt;</span> Parameter + CNN checks <span class="arrow">-&gt;</span> AI fallback <span class="arrow">-&gt;</span> Annotated video</p>
-        <p class="entry-body">Two production AWS Lambdas validate every capture a device
-        uploads: parameter checks, then CNN/ONNX visual verification (Bedrock Nemotron where no
-        model was trained for the mode), then a rendered debug video for anyone reviewing the
-        shot.</p>
-        <p class="entry-metric"># 86% recall on range-mode ball-impact detection · ~16s avg render time</p>
-      </article>
-
-      <article class="entry" id="launch-monitor-ml-suite">
-        <p class="entry-head"><span class="tag tag-ok">[ok]</span> <span class="path"><a class="entry-link" href="/systems/launch-monitor-ml-suite/">Launch Monitor ML Suite</a></span></p>
-        <p class="pipeline">Collect 1,218 exports <span class="arrow">-&gt;</span> Engineer features <span class="arrow">-&gt;</span> Train 3 models <span class="arrow">-&gt;</span> Ship to iOS</p>
-        <p class="entry-body">Scraped bulk sensor exports from a third-party sports launch-monitor
-        portal, then trained neural nets that predict spin rate, spin axis, and club speed from the
-        metrics that are easy to measure — shipped as CoreML models for on-device iOS inference.</p>
-        <p class="entry-metric"># club speed error cut from 20.5 km/h (legacy) to 1.99 km/h</p>
-      </article>
-
-      <article class="entry" id="tournament-data-agent">
-        <p class="entry-head"><span class="tag tag-ok">[ok]</span> <span class="path"><a class="entry-link" href="/systems/tournament-data-agent/">Tournament Data Agent</a></span></p>
-        <p class="pipeline">Discover pages <span class="arrow">-&gt;</span> AI extraction <span class="arrow">-&gt;</span> Read flyer images <span class="arrow">-&gt;</span> Merge &amp; dedupe</p>
-        <p class="entry-body">An autonomous agent discovers charity sports-event pages across a
-        tournament-management platform, decides for itself how far to navigate to reach rosters,
-        extracts structured data with a vision-capable model, and reads promotional flyer images
-        via OCR when the details were never real HTML text.</p>
-        <p class="entry-metric"># 178 tournaments extracted end to end from unstructured event pages</p>
-      </article>
-
-      <article class="entry" id="professional-network-automator">
-        <p class="entry-head"><span class="tag tag-ok">[ok]</span> <span class="path"><a class="entry-link" href="/systems/professional-network-automator/">Professional Network Automator</a></span></p>
-        <p class="pipeline">Browse leads <span class="arrow">-&gt;</span> Human-paced engagement <span class="arrow">-&gt;</span> Email alerting</p>
-        <p class="entry-body">Runs locally and on a cloud instance independently, working through a
-        lead list on a professional network and engaging with the content worth engaging with —
-        randomized human-like pacing, daily caps, and crash-alert email built in after the
-        process silently went down more than once.</p>
-        <p class="entry-metric"># 1,541 items tracked · 98.8% success rate</p>
-      </article>
-
-      <article class="entry" id="web-scraping-fleet">
-        <p class="entry-head"><span class="tag tag-ok">[ok]</span> <span class="path"><a class="entry-link" href="/systems/web-scraping-fleet/">Web Scraping Fleet</a></span></p>
-        <p class="pipeline">Browser extension <span class="arrow">-&gt;</span> Local server <span class="arrow">-&gt;</span> Deduplicated dataset</p>
-        <p class="entry-body">Five independent scrapers, each a purpose-built Chrome extension
-        paired with a local server: association-executive directories, a speaker marketplace, a
-        member community feed, and a professional network — each with its own dedup and resume
-        logic.</p>
-        <p class="entry-metric"># 22,000+ profiles and posts collected across 5 platforms</p>
-      </article>
-      <article class="entry" id="pod-engine">
-        <p class="entry-head"><span class="tag tag-run">[run]</span> <span class="path"><a class="entry-link" href="/systems/pod-engine/">Engagement Pod Orchestrator</a></span></p>
-        <p class="pipeline">Post detected <span class="arrow">-&gt;</span> AI drafts comment in member&#39;s voice <span class="arrow">-&gt;</span> Member&#39;s own browser engages</p>
-        <p class="entry-body">An orchestrator for a group of professionals who engage with each other's posts on a professional network. A model on AWS Bedrock drafts each comment in that member's own voice, then the member's own browser on their own machine, logged in as themselves, likes and comments at a human pace. Nothing runs from a shared account.</p>
-        <p class="entry-metric"># native Mac app with signed, notarized releases · 117+ tests</p>
-      </article>
-
-      <article class="entry" id="brand-content-pipeline">
-        <p class="entry-head"><span class="tag tag-run">[run]</span> <span class="path"><a class="entry-link" href="/systems/brand-content-pipeline/">Brand Content &amp; Web Pipeline</a></span></p>
-        <p class="pipeline">Site facts <span class="arrow">-&gt;</span> AI writes captions + images <span class="arrow">-&gt;</span> Template-drawn posters <span class="arrow">-&gt;</span> Owner approval</p>
-        <p class="entry-body">Website and social content for a luxury lifestyle concierge brand. The website text is the only source of facts: every post is generated from a structured facts file, so nothing can claim something the site does not.</p>
-        <p class="entry-metric"># 54 studio stills for 18 vehicles · two posts a day</p>
-      </article>
-
-      <article class="entry" id="call-minutes-pipeline">
-        <p class="entry-head"><span class="tag tag-run">[run]</span> <span class="path"><a class="entry-link" href="/systems/call-minutes-pipeline/">Call Minutes Pipeline</a></span></p>
-        <p class="pipeline">Recording found <span class="arrow">-&gt;</span> Speech-to-text <span class="arrow">-&gt;</span> Speakers named by voice <span class="arrow">-&gt;</span> Minutes + action items</p>
-        <p class="entry-body">Turns recorded team calls into transcripts, minutes and action items. Calls mix English and Malayalam, often in the same sentence. A recorder on an always-on machine checks for new recordings every 15 minutes, downloads them, trims silence, and transcribes with an Indic-language speech model.</p>
-        <p class="entry-metric"># runs every 15 minutes, unattended · English–Malayalam mixed speech</p>
-      </article>
-
-    </div>
-
-    <p class="cmd cmd-spaced"><span class="prompt">$</span> cat archive/accubits-systems.log</p>
-    <p class="section-note"># shipped 2019–2023 at accubits technologies, for real clients</p>
-
-    <div class="listing">
-
-      <article class="entry" id="deep-listening">
-        <p class="entry-head"><span class="tag tag-ok">[ok]</span> <span class="path"><a class="entry-link" href="/systems/deep-listening/">Deep Listening</a></span></p>
-        <p class="pipeline">Surveys &amp; uploads <span class="arrow">-&gt;</span> Multi-modal extraction <span class="arrow">-&gt;</span> Fine-tuned LLM <span class="arrow">-&gt;</span> Vector retrieval</p>
-        <p class="entry-body">A multi-modal information-extraction platform. Hugging Face models
-        handled object detection, tag generation, and image description on images; translation
-        and transcription on audio; both combined for video; summarization and keyword extraction
-        on text. A fine-tuned LLaMA drove additional extraction and chat, backed by a vector
-        database for retrieval.</p>
-        <p class="entry-metric"># text, image, audio and video in one extraction pipeline</p>
-      </article>
-
-      <article class="entry" id="cipbot">
-        <p class="entry-head"><span class="tag tag-ok">[ok]</span> <span class="path"><a class="entry-link" href="/systems/cipbot/">CipBot</a></span></p>
-        <p class="pipeline">WhatsApp <span class="arrow">-&gt;</span> Structured chat flow <span class="arrow">-&gt;</span> Client database <span class="arrow">-&gt;</span> Admin panel</p>
-        <p class="entry-body">An intelligent chatbot connecting a pharmaceutical company's procurement team with its
-        vendors, deployed on WhatsApp. A structured chat flow surfaced internal database records,
-        with role-based options per user type and an admin panel for reviewing interactions and
-        data traffic.</p>
-        <p class="entry-metric"># built on Rasa, live on WhatsApp for a pharma procurement team</p>
-      </article>
-
-      <article class="entry" id="trajectus-ivr">
-        <p class="entry-head"><span class="tag tag-ok">[ok]</span> <span class="path"><a class="entry-link" href="/systems/trajectus-ivr/">Trajectus IVR</a></span></p>
-        <p class="pipeline">Phone call <span class="arrow">-&gt;</span> Voice IVR <span class="arrow">-&gt;</span> Medical query handling</p>
-        <p class="entry-body">An IVR-based chatbot handling medical query calls, built on Google
-        DialogFlow. Delivered as outsourced work for Computer Instruments (CI).</p>
-        <p class="entry-metric"># voice-first, not text — a different failure surface entirely</p>
-      </article>
-
-      <article class="entry" id="coglide-cori-and-gx">
-        <p class="entry-head"><span class="tag tag-ok">[ok]</span> <span class="path"><a class="entry-link" href="/systems/coglide-cori-and-gx/">Coglide — Cori &amp; Gx</a></span></p>
-        <p class="pipeline">Inbound email <span class="arrow">-&gt;</span> Contact extraction <span class="arrow">-&gt;</span> Extension sync <span class="arrow">-&gt;</span> Marketing database</p>
-        <p class="entry-body">"Cori", an email service extracting contact details out of inbound
-        mail, plus "Gx", a browser extension syncing data from diverse marketing websites into
-        Coglide's own database. Also owned the data scraping and automation work across the
-        product, and ran the research server that fed its marketing data.</p>
-        <p class="entry-metric"># the earliest version of the scraping work that runs through everything since</p>
-      </article>
-
-      <article class="entry" id="emotyx">
-        <p class="entry-head"><span class="tag tag-ok">[ok]</span> <span class="path"><a class="entry-link" href="/systems/emotyx/">Emotyx</a></span></p>
-        <p class="pipeline">Live CCTV <span class="arrow">-&gt;</span> Backend network <span class="arrow">-&gt;</span> Customer insights</p>
-        <p class="entry-body">Backend network structure for software extracting intelligent,
-        actionable insights from real-time CCTV footage for customer understanding — built and
-        deployed in Python, handling the managing and recording of the footage itself.</p>
-        <p class="entry-metric"># real-time video in production, not batch analysis</p>
-      </article>
-
-      <article class="entry" id="attendance-management-system">
-        <p class="entry-head"><span class="tag tag-ok">[ok]</span> <span class="path"><a class="entry-link" href="/systems/attendance-management-system/">Attendance Management System</a></span></p>
-        <p class="pipeline">Student records <span class="arrow">-&gt;</span> Python backend <span class="arrow">-&gt;</span> Image processing</p>
-        <p class="entry-body">Owned the entire back-end code structure for managing student and
-        attendance records, and supported the AI development around its image processing.</p>
-        <p class="entry-metric"># full backend ownership, end to end</p>
-      </article>
-
-      <article class="entry" id="other-projects">
-        <p class="entry-head"><span class="tag tag-ok">[ok]</span> <span class="path"><a class="entry-link" href="/systems/other-projects/">Other Projects</a></span></p>
-        <p class="entry-body">A GPT-3.5 minutes-to-meeting generator that transcribed calls and
-        wrote up the minutes. Shell tooling to verify API endpoint data and harden it against SQL
-        injection, shipped as a Postman collection. A Selenium scraper collecting marketing data
-        across multiple social networks. A back-end network for the Learning &amp; Development
-        team, and a scraping service for Talent Acquisition to surface new candidates. Plus the
-        back-end and detection module for PPE (Personal Protective Equipment) kit detection.</p>
-        <p class="entry-metric"># the long tail — smaller builds, same instinct</p>
-      </article>
-
-    </div>
-
-    <p class="cmd cmd-spaced"><span class="prompt">$</span> cat personal/projects.log</p>
-    <p class="section-note"># built for myself, outside any employer</p>
-
-    <div class="listing">
-
-      <article class="entry" id="moneywer">
-        <p class="entry-head"><span class="tag tag-warn">[wip]</span> <span class="path"><a class="entry-link" href="/systems/moneywer/">MoneyWer</a></span></p>
-        <p class="pipeline">Bank &amp; card emails <span class="arrow">-&gt;</span> Template + LLM parsing <span class="arrow">-&gt;</span> Categorised transactions <span class="arrow">-&gt;</span> Dashboards</p>
-        <p class="entry-body">A personal finance tracker that builds itself from bank and credit card emails. Regex templates are the primary, offline parser (six real formats verified field by field). Emails that do not match fall back to a cloud LLM the user supplies a key for, or land in a review list.</p>
-        <p class="entry-metric"># personal project · 34 bank issuers · paused native iOS, moving to web</p>
-      </article>
-
-      <article class="entry" id="home-systems">
-        <p class="entry-head"><span class="tag tag-run">[run]</span> <span class="path"><a class="entry-link" href="/systems/home-systems/">Home Systems</a></span></p>
-        <p class="pipeline">Tailscale network <span class="arrow">-&gt;</span> Wake-on-LAN relay <span class="arrow">-&gt;</span> Remote agents <span class="arrow">-&gt;</span> Synced notes</p>
-        <p class="entry-body">The personal infrastructure that everything else is built and run on. Home machines sit on a Tailscale network with a Wake-on-LAN relay, so a sleeping PC can be woken from anywhere. Claude Remote Control and a headless Obsidian run on a CachyOS box, and iCloud syncs through rclone.</p>
-        <p class="entry-metric"># personal project · always-on home machines</p>
-      </article>
-
+      <div class="head-split"><div class="sec-head">
+        <p class="prompt"><i>$</i> ls -la systems/</p>
+        <h2><a href="#systems">Systems</a></h2>
+        <p class="sec-lede"><b>7+ years</b> building automation and AI systems that run in production: four and a half years (2019–2023) as an AI engineer shipping chatbots, voice IVR, multi-modal extraction, CCTV analytics and scrapers for clients, and three years since (2024–now) as a senior automation &amp; AI engineer, owning ML pipelines, computer-vision quality control, on-device models and autonomous agents. Below is what I've built: live work, the projects I run for myself, and the archive.</p>
+        <p style="color:var(--dim);font:400 12px var(--mono);margin-top:10px"># 22 systems</p>
+      </div><div class="figs figs-head" style="--fn:2;--fs:150px">
+        <figure class="fig">
+          <div class="fig-bar"><span><b>fig.01</b> maze.gif</span><span>loop</span></div>
+          <div class="fig-img"><img src="/img/gifs/maze.gif" alt="" loading="lazy" decoding="async"></div>
+          <figcaption class="fig-cap">nested square maze</figcaption>
+        </figure>
+        <figure class="fig">
+          <div class="fig-bar"><span><b>fig.02</b> wormhole.gif</span><span>loop</span></div>
+          <div class="fig-img"><img src="/img/gifs/wormhole.gif" alt="" loading="lazy" decoding="async"></div>
+          <figcaption class="fig-cap">wireframe wormhole</figcaption>
+        </figure>
+      </div></div>
+      <h3 class="sys-sub" id="active"><a href="#active">Active · 10</a></h3>
+      <div class="sys-full">
+        <a class="sys-entry" href="/systems/thali/">
+          <div class="se-art" data-art="thali" data-seed="0"></div>
+          <div class="se-body">
+            <div class="se-tag">[wip]</div>
+            <div class="se-title">Thali</div>
+            <div class="se-pipe">Natural-language meal log → AI coaching → Order through Swiggy & Instamart</div>
+            <div class="se-metric"># iOS & Android, 1.0 submitted for App Store review</div>
+          </div>
+          <span class="se-go">open →</span>
+        </a>
+        <a class="sys-entry" href="/systems/marketplace-negotiation-agent/">
+          <div class="se-art" data-art="marketplace" data-seed="1"></div>
+          <div class="se-body">
+            <div class="se-tag">[run]</div>
+            <div class="se-title">Marketplace Negotiation Agent</div>
+            <div class="se-pipe">Capture listing → Vision model prices it → Negotiates autonomously</div>
+            <div class="se-metric"># runs continuously on a cloud instance, negotiating in parallel</div>
+          </div>
+          <span class="se-go">open →</span>
+        </a>
+        <a class="sys-entry" href="/systems/sports-capture-quality-control/">
+          <div class="se-art" data-art="sportscapture" data-seed="2"></div>
+          <div class="se-body">
+            <div class="se-tag">[ok]</div>
+            <div class="se-title">Sports Capture Quality Control</div>
+            <div class="se-pipe">Device upload → Parameter + CNN checks → AI fallback → Annotated video</div>
+            <div class="se-metric"># 86% recall on range-mode ball-impact detection · ~16s avg render time</div>
+          </div>
+          <span class="se-go">open →</span>
+        </a>
+        <a class="sys-entry" href="/systems/launch-monitor-ml-suite/">
+          <div class="se-art" data-art="launchmonitor" data-seed="3"></div>
+          <div class="se-body">
+            <div class="se-tag">[ok]</div>
+            <div class="se-title">Launch Monitor ML Suite</div>
+            <div class="se-pipe">Collect 1,218 exports → Engineer features → Train 3 models → Ship to iOS</div>
+            <div class="se-metric"># club speed error cut from 20.5 km/h (legacy) to 1.99 km/h</div>
+          </div>
+          <span class="se-go">open →</span>
+        </a>
+        <a class="sys-entry" href="/systems/tournament-data-agent/">
+          <div class="se-art" data-art="tournamentdata" data-seed="4"></div>
+          <div class="se-body">
+            <div class="se-tag">[ok]</div>
+            <div class="se-title">Tournament Data Agent</div>
+            <div class="se-pipe">Discover pages → AI extraction → Read flyer images → Merge & dedupe</div>
+            <div class="se-metric"># 178 tournaments extracted end to end from unstructured event pages</div>
+          </div>
+          <span class="se-go">open →</span>
+        </a>
+        <a class="sys-entry" href="/systems/professional-network-automator/">
+          <div class="se-art" data-art="networkautomator" data-seed="5"></div>
+          <div class="se-body">
+            <div class="se-tag">[ok]</div>
+            <div class="se-title">Professional Network Automator</div>
+            <div class="se-pipe">Browse leads → Human-paced engagement → Email alerting</div>
+            <div class="se-metric"># 1,541 items tracked · 98.8% success rate</div>
+          </div>
+          <span class="se-go">open →</span>
+        </a>
+        <a class="sys-entry" href="/systems/web-scraping-fleet/">
+          <div class="se-art" data-art="scrapingfleet" data-seed="6"></div>
+          <div class="se-body">
+            <div class="se-tag">[ok]</div>
+            <div class="se-title">Web Scraping Fleet</div>
+            <div class="se-pipe">Browser extension → Local server → Deduplicated dataset</div>
+            <div class="se-metric"># 22,000+ profiles and posts collected across 5 platforms</div>
+          </div>
+          <span class="se-go">open →</span>
+        </a>
+        <a class="sys-entry" href="/systems/pod-engine/">
+          <div class="se-art" data-art="podengine" data-seed="7"></div>
+          <div class="se-body">
+            <div class="se-tag">[run]</div>
+            <div class="se-title">Engagement Pod Orchestrator</div>
+            <div class="se-pipe">Post detected → AI drafts comment in member's voice → Member's own browser engages</div>
+            <div class="se-metric"># native Mac app with signed, notarized releases · 117+ tests</div>
+          </div>
+          <span class="se-go">open →</span>
+        </a>
+        <a class="sys-entry" href="/systems/brand-content-pipeline/">
+          <div class="se-art" data-art="brandcontent" data-seed="8"></div>
+          <div class="se-body">
+            <div class="se-tag">[run]</div>
+            <div class="se-title">Brand Content & Web Pipeline</div>
+            <div class="se-pipe">Site facts → AI writes captions + images → Template-drawn posters → Owner approval</div>
+            <div class="se-metric"># 54 studio stills for 18 vehicles · two posts a day</div>
+          </div>
+          <span class="se-go">open →</span>
+        </a>
+        <a class="sys-entry" href="/systems/call-minutes-pipeline/">
+          <div class="se-art" data-art="callminutes" data-seed="9"></div>
+          <div class="se-body">
+            <div class="se-tag">[run]</div>
+            <div class="se-title">Call Minutes Pipeline</div>
+            <div class="se-pipe">Recording found → Speech-to-text → Speakers named by voice → Minutes + action items</div>
+            <div class="se-metric"># runs every 15 minutes, unattended · English–Malayalam mixed speech</div>
+          </div>
+          <span class="se-go">open →</span>
+        </a>
+      </div>
+      <h3 class="sys-sub" id="personal"><a href="#personal">Personal · 5</a></h3>
+      <div class="sys-full">
+        <a class="sys-entry" href="/systems/moneywer/">
+          <div class="se-art" data-art="moneywer" data-seed="10"></div>
+          <div class="se-body">
+            <div class="se-tag">[wip]</div>
+            <div class="se-title">MoneyWer</div>
+            <div class="se-pipe">Bank & card emails → Template + LLM parsing → Categorised transactions → Dashboards</div>
+            <div class="se-metric"># personal project · 34 bank issuers · paused native iOS, moving to web</div>
+          </div>
+          <span class="se-go">open →</span>
+        </a>
+        <a class="sys-entry" href="/systems/homelab/">
+          <div class="se-art" data-art="homesystems" data-seed="11"></div>
+          <div class="se-body">
+            <div class="se-tag">[run]</div>
+            <div class="se-title">Homelab</div>
+            <div class="se-pipe">Tailscale network → Wake-on-LAN relay → Remote agents → Synced notes</div>
+            <div class="se-metric"># personal project · always-on home machines</div>
+          </div>
+          <span class="se-go">open →</span>
+        </a>
+        <a class="sys-entry" href="/systems/ripple/">
+          <div class="se-art" data-art="ripple" data-seed="12"></div>
+          <div class="se-body">
+            <div class="se-tag">[run]</div>
+            <div class="se-title">Ripple</div>
+            <div class="se-pipe">News feeds → Ranked against interests → Top 10 to Discord → Draft + image → Approval</div>
+            <div class="se-metric"># personal project · nothing posts without approval</div>
+          </div>
+          <span class="se-go">open →</span>
+        </a>
+        <a class="sys-entry" href="/systems/scrivener/">
+          <div class="se-art" data-art="scrivener" data-seed="13"></div>
+          <div class="se-body">
+            <div class="se-tag">[run]</div>
+            <div class="se-title">Scrivener</div>
+            <div class="se-pipe">Short post + notes + homelab results → Long-form draft → Anti-slop pass → Review</div>
+            <div class="se-metric"># personal project · 800–1,000 word essays, on demand</div>
+          </div>
+          <span class="se-go">open →</span>
+        </a>
+        <a class="sys-entry" href="/systems/herald/">
+          <div class="se-art" data-art="herald" data-seed="14"></div>
+          <div class="se-body">
+            <div class="se-tag">[run]</div>
+            <div class="se-title">Herald</div>
+            <div class="se-pipe">Question or note → Answer from the vault / log in format → PC OS switch</div>
+            <div class="se-metric"># personal project · in daily use, runs on free models</div>
+          </div>
+          <span class="se-go">open →</span>
+        </a>
+      </div>
+      <h3 class="sys-sub" id="archive"><a href="#archive">Archive · 7</a></h3>
+      <div class="sys-full">
+        <a class="sys-entry" href="/systems/deep-listening/">
+          <div class="se-art" data-art="deeplistening" data-seed="15"></div>
+          <div class="se-body">
+            <div class="se-tag">[ok]</div>
+            <div class="se-title">Deep Listening</div>
+            <div class="se-pipe">Surveys & uploads → Multi-modal extraction → Fine-tuned LLM → Vector retrieval</div>
+            <div class="se-metric"># text, image, audio and video in one extraction pipeline</div>
+          </div>
+          <span class="se-go">open →</span>
+        </a>
+        <a class="sys-entry" href="/systems/cipbot/">
+          <div class="se-art" data-art="cipbot" data-seed="16"></div>
+          <div class="se-body">
+            <div class="se-tag">[ok]</div>
+            <div class="se-title">CipBot</div>
+            <div class="se-pipe">WhatsApp → Structured chat flow → Client database → Admin panel</div>
+            <div class="se-metric"># built on Rasa, live on WhatsApp for a pharma procurement team</div>
+          </div>
+          <span class="se-go">open →</span>
+        </a>
+        <a class="sys-entry" href="/systems/trajectus-ivr/">
+          <div class="se-art" data-art="trajectusivr" data-seed="17"></div>
+          <div class="se-body">
+            <div class="se-tag">[ok]</div>
+            <div class="se-title">Trajectus IVR</div>
+            <div class="se-pipe">Phone call → Voice IVR → Medical query handling</div>
+            <div class="se-metric"># voice-first, not text — a different failure surface entirely</div>
+          </div>
+          <span class="se-go">open →</span>
+        </a>
+        <a class="sys-entry" href="/systems/coglide-cori-and-gx/">
+          <div class="se-art" data-art="coglide" data-seed="18"></div>
+          <div class="se-body">
+            <div class="se-tag">[ok]</div>
+            <div class="se-title">Coglide — Cori & Gx</div>
+            <div class="se-pipe">Inbound email → Contact extraction → Extension sync → Marketing database</div>
+            <div class="se-metric"># the earliest version of the scraping work that runs through everything since</div>
+          </div>
+          <span class="se-go">open →</span>
+        </a>
+        <a class="sys-entry" href="/systems/emotyx/">
+          <div class="se-art" data-art="emotyx" data-seed="19"></div>
+          <div class="se-body">
+            <div class="se-tag">[ok]</div>
+            <div class="se-title">Emotyx</div>
+            <div class="se-pipe">Live CCTV → Backend network → Customer insights</div>
+            <div class="se-metric"># real-time video in production, not batch analysis</div>
+          </div>
+          <span class="se-go">open →</span>
+        </a>
+        <a class="sys-entry" href="/systems/attendance-management-system/">
+          <div class="se-art" data-art="attendance" data-seed="20"></div>
+          <div class="se-body">
+            <div class="se-tag">[ok]</div>
+            <div class="se-title">Attendance Management System</div>
+            <div class="se-pipe">Student records → Python backend → Image processing</div>
+            <div class="se-metric"># full backend ownership, end to end</div>
+          </div>
+          <span class="se-go">open →</span>
+        </a>
+        <a class="sys-entry" href="/systems/other-projects/">
+          <div class="se-art" data-art="otherprojects" data-seed="21"></div>
+          <div class="se-body">
+            <div class="se-tag">[ok]</div>
+            <div class="se-title">Other Projects</div>
+            
+            <div class="se-metric"># the long tail — smaller builds, same instinct</div>
+          </div>
+          <span class="se-go">open →</span>
+        </a>
+      </div>
     </div>
   </section>
 
-</main>
-
-<footer class="footer">
-  <span>&copy; 2026 Govind Pradeep</span>
+<footer>
+  <span>© 2026 Govind Pradeep</span>
+  <span style="display:flex;gap:16px"><a href="https://www.linkedin.com/in/devilasenare/" target="_blank" rel="noopener">linkedin</a><a href="https://github.com/D3vilsnar3" target="_blank" rel="noopener">github</a><a href="/resume/Govind_Pradeep_Resume.pdf" download>resume</a></span>
 </footer>
 
-<script src="/js/particles.js"></script>
-<script src="/js/asteroids.js"></script>
-<script src="/js/cursor.js"></script>
-<script src="/js/reveal.js"></script>
-<script src="/script.js"></script>
+<script src="/js/gen-art.js?v=my7s400l"></script>
+<script src="/js/cursor.js?v=my7s400l"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{if(!window.GenArt)return;document.querySelectorAll('[data-art]').forEach(el=>{GenArt.mount(el,el.dataset.art,{seed:+(el.dataset.seed||0)})});if(GenArt.background)GenArt.background(document.body)});
+(function(){
+  var nav=document.querySelector('.topnav'),links=nav.querySelector('.links'),logo=nav.querySelector('.logo'),ctrl=nav.querySelector('.nav-ctrl'),btn=document.getElementById('navToggle');
+  function close(){btn.classList.remove('open');links.classList.remove('open');document.body.classList.remove('menu-open');btn.setAttribute('aria-expanded','false')}
+  // Collapse ALL links into the hamburger as soon as any one of them would not fit.
+  function fit(){
+    var wasOpen=links.classList.contains('open');
+    nav.classList.add('fitting');nav.classList.remove('collapsed');
+    var cs=getComputedStyle(nav),avail=nav.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+    var need=logo.scrollWidth+links.scrollWidth+ctrl.scrollWidth+48;
+    if(need>avail||nav.scrollWidth>nav.clientWidth){nav.classList.add('collapsed');if(wasOpen)links.classList.add('open')}else close();
+    void links.offsetWidth;requestAnimationFrame(function(){nav.classList.remove('fitting')});
+  }
+  btn.addEventListener('click',function(){var o=!links.classList.contains('open');btn.classList.toggle('open',o);links.classList.toggle('open',o);document.body.classList.toggle('menu-open',o);btn.setAttribute('aria-expanded',String(o))});
+  links.addEventListener('click',function(e){if(e.target.closest('a'))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  var t,lw=innerWidth;window.addEventListener('resize',function(){if(innerWidth===lw)return;lw=innerWidth;clearTimeout(t);t=setTimeout(fit,60)});
+  fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  // Experience rail: fills as you scroll, dots light up as the line reaches them
+  var rails=[].slice.call(document.querySelectorAll('.timeline'));
+  if(rails.length){
+    var tick=false;
+    function rail(){tick=false;var mid=innerHeight*0.55;rails.forEach(function(tl){var r=tl.querySelector('.timeline-rail'),f=r&&r.querySelector('i');if(!f)return;var b=r.getBoundingClientRect(),pr=Math.max(0,Math.min(1,(mid-b.top)/b.height));f.style.transform='scaleY('+pr+')';tl.querySelectorAll('.tl-dot').forEach(function(d){d.classList.toggle('lit',d.getBoundingClientRect().top<mid)})})}
+    addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(rail)}},{passive:true});addEventListener('resize',rail);rail();
+    if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      document.documentElement.classList.add('reveal-on');
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+      document.querySelectorAll('.tl-item').forEach(function(el){io.observe(el)});
+    }
+  }
+  // Theme
+  var meta=document.querySelector('meta[name=theme-color]');
+  function apply(th){document.documentElement.setAttribute('data-theme',th);if(meta)meta.content=th==='light'?'#f2f1ec':'#050505';window.dispatchEvent(new CustomEvent('themechange',{detail:th}))}
+  apply(document.documentElement.getAttribute('data-theme')||'dark');
+  document.getElementById('themeToggle').addEventListener('click',function(){var th=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';try{localStorage.setItem('d3-theme',th)}catch(e){}apply(th)});
+})();
+</script>
+<script>
+(function(){var l=document.getElementById('loader'),fired=false;if(!l)return;
+function done(){if(fired)return;fired=true;setTimeout(function(){l.classList.add('done');try{sessionStorage.setItem('d3-loaded','1')}catch(e){}},Math.max(0,1000-performance.now()))}
+if(document.documentElement.classList.contains('ld-skip'))l.classList.add('done');else if(document.readyState==='complete')done();else{addEventListener('load',done);setTimeout(done,8000)}
+var logo=document.querySelector('.topnav .logo');if(logo)logo.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();
+try{sessionStorage.setItem('d3-replay','1')}catch(x){}var im=l.querySelector('img');if(im)im.src=im.src;l.style.transition='none';document.documentElement.classList.remove('ld-skip');l.classList.remove('done');void l.offsetWidth;l.style.transition='';
+setTimeout(function(){location.href=logo.getAttribute('href')||'/'},80)})})();
+</script>
 </body>
 </html>

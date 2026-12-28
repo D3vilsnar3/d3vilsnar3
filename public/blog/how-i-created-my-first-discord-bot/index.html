@@ -1,89 +1,73 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How I created my first Discord Bot (using JavaScript) — Govind Pradeep</title>
-<meta name="description" content="A walkthrough of building a Discord bot from scratch in JavaScript: registering it, wiring up commands and events, and getting it running." />
-<link rel="canonical" href="https://blog.d3vilsnar3.com/how-i-created-my-first-discord-bot/" />
+<meta name="description" content="A walkthrough of building a Discord bot from scratch in JavaScript: registering it, wiring up commands and events, and getting it running.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#050505">
+<script>(function(){var t=null;try{t=new URLSearchParams(location.search).get('theme')}catch(e){}if(t!=='light'&&t!=='dark'){try{t=localStorage.getItem('d3-theme')}catch(e){}}if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t)})();</script>
+<link rel="stylesheet" href="/draft-styles.css?v=my7s400l">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
-<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#222124">
-<link rel="stylesheet" href="/styles.css">
 </head>
-<body data-page="inner">
+<body>
+<div id="loader" aria-hidden="true"><div class="ld-box"><img src="/img/loader.gif?v=my7s400l" alt="" onerror="this.parentNode.classList.add('nogif');this.remove()"><span class="ld-txt">loading<i>.</i><i>.</i><i>.</i></span></div></div>
+<script>try{if(sessionStorage.getItem('d3-replay'))sessionStorage.removeItem('d3-replay');else if(sessionStorage.getItem('d3-loaded'))document.documentElement.classList.add('ld-skip')}catch(e){}</script>
 
-<canvas id="particles" aria-hidden="true"></canvas>
-<canvas id="asteroids" aria-hidden="true"></canvas>
-
-
-<header class="topbar">
-  <a href="/" class="topbar-name" id="replayIntro"><span>Govind Pradeep</span></a>
-  <div class="topbar-right">
-    <a class="topbar-cta" href="/contact/">contact me</a>
-    <button type="button" class="hamburger" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
-      <span></span><span></span><span></span>
-    </button>
+<nav class="topnav">
+  <a href="/" class="logo">Govind Pradeep</a>
+  <div class="links">
+    <a href="/">home</a>
+    <a href="/systems/">systems</a>
+    <a href="/capabilities/">capabilities</a>
+    <a href="/experience/">experience</a>
+    <a href="/about/">about</a>
+    <a href="/blog/">blog</a>
+    <a href="/contact/" class="cta">contact</a>
   </div>
-</header>
-
-<nav class="nav-menu" id="navMenu" aria-label="Sections" hidden>
-  <div class="nav-inner">
-  <div class="nav-main">
-  <a href="/capabilities/">capabilities</a>
-  <a href="/systems/">systems</a>
-  <a href="/experience/">experience</a>
-  <a href="/about/">about</a>
-  <a href="https://blog.d3vilsnar3.com/" class="is-active">blog</a>
-  <a href="/contact/">contact</a>
-  <a class="nav-cta" href="/book">let's talk for 30m</a>
-    <span class="theme-toggle" role="group" aria-label="Theme">
-      <span class="dim">theme:</span>
-      <button type="button" class="theme-opt" data-theme-choice="dark">dark</button>
-      <button type="button" class="theme-opt" data-theme-choice="light">light</button>
-    </span>
-  </div>
-  <div class="nav-side">
-    <p class="nav-side-title">quick links</p>
-    <a href="https://www.linkedin.com/in/devilasenare/" target="_blank" rel="noopener noreferrer">linkedin <span class="ext" aria-hidden="true">-&gt;</span></a>
-    <a href="https://github.com/D3vilsnar3" target="_blank" rel="noopener noreferrer">github <span class="ext" aria-hidden="true">-&gt;</span></a>
-    <a href="/resume/Govind_Pradeep_Resume.pdf" download>resume <span class="ext" aria-hidden="true">pdf</span></a>
-  </div>
+  <div class="nav-ctrl">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark mode"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <button class="hamburger" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
-<main id="top">
-<p class="cmd backlink"><a href="/"><span class="back-arrow" aria-hidden="true">&#8592;</span><span class="prompt">$</span> cd ..<span class="dim"> # back to the blog</span></a></p>
+<div class="sec short"><div class="wrap"><p class="backlink"><a href="/blog/"><span class="arrow">←</span> all posts</a></p></div></div>
 
-  <section class="block" id="how-i-created-my-first-discord-bot">
-<p class="entry-head"><span class="tag tag-ok">[post]</span> <span class="path">2020</span></p>
-    <h1 class="page-title">How I created my first Discord Bot (using JavaScript)</h1>
-<p class="entry-body">During the quarantine, I spent some of my free weekend time gaming with my friends. While gaming, we talked to each other on <strong>Discord</strong> to discuss in-game tactics and other fun things. I was using Discord after a long time and was surprised by how much the software had developed.</p>
-<p class="entry-body">For those of you who don't know what Discord is, it is a platform to create communities, ranging from gamers to education and businesses. It is also a VoIP (Voice over IP) application where people can talk to each other. Recently they also added video chat and screen sharing, similar to what you see in Skype, Google Meet and others. Discord has around 250 million registered users right now.</p>
-<p class="entry-body">So my friends and I decided to revamp the Discord server we created long back just for in-game chatting. We added more roles, text channels and voice channels. Roles are basically a defined set of permissions with a name. You can assign roles to people joining your server to control the content they see. We also added some Discord bots, like music bots and moderation bots. So what are Discord bots?</p>
-<p class="entry-body">Discord bots are bots that run only on Discord. They help with moderation, chat systems, audio streaming and much more. Music bots can play songs from your Spotify playlist, YouTube and so on. Game bots provide entertainment in the server. Moderation bots automate things like spam control and player moderation (kick/ban/mute).</p>
-<p class="entry-body">After I invited various bots into my server, I grew curious about how they work and how they are made. I found the documentation for <a href="https://discord.js.org/#/" target="_blank" rel="noopener noreferrer">Discord.js</a>, the library used to create a Discord bot, and did some research.</p>
-<p class="entry-body">So let's get down to business and create our first Discord bot.</p>
-<h2 class="post-h">Prerequisites</h2>
-<h3 class="post-h post-h3">Dependencies</h3>
-<ul class="entry-points"><li>This article expects you to have minimum knowledge of creating Node applications.</li><li>Node installed (version 12.18 or above).</li><li>The discord.js node module.</li></ul>
-<h3 class="post-h post-h3">Working directory</h3>
-<p class="entry-body">Create a Node application with the discord.js module imported. We will expand the file structure as we develop the bot.</p>
-<h2 class="post-h">Creating the application</h2>
-<p class="entry-body">Go to the <a href="https://discord.com/developers" target="_blank" rel="noopener noreferrer">Discord Developer Portal</a> and create a new application. The name of the application will be the name of the bot.</p>
-<p class="entry-body">Now in the <strong>Bot</strong> section, add a bot to your application. Record the secret <em>token</em> in the Bot section somewhere safe, and make sure no one gets access to it.</p>
-<p class="entry-body">Your bot is now registered with Discord!</p>
-<p class="entry-body">Now let's invite the bot to your server. Go to <strong>OAuth2</strong> and check <em>bot</em> in scopes. The URL generated there is the invite link for your newly created bot. Go ahead and invite it to your server!</p>
-<h2 class="post-h">Coding your bot</h2>
-<h3 class="post-h post-h3">A short sample</h3>
-<p class="entry-body">Let's start by creating a bot that listens to a single command.</p>
-<p class="entry-body">In your working directory, import the discord.js module. Create the <em>index.js</em> file and enter the following code:</p>
-<pre class="code"><code>const Discord = require('discord.js');
+<section class="sec short" id="how-i-created-my-first-discord-bot">
+    <div class="grain"></div>
+    <div class="wrap">
+
+      <div class="sec-head">
+        <p class="prompt"><i>$</i> cat blog/how-i-created-my-first-discord-bot.md</p>
+        <p style="color:var(--dim);font:400 12px var(--mono);margin-top:8px">2020 · 7 min read · javascript, discord, nodejs</p>
+        <h1 style="margin-top:16px">How I created my first Discord Bot (using JavaScript)</h1>
+      </div>
+      <div class="post-body">
+<p>During the quarantine, I spent some of my free weekend time gaming with my friends. While gaming, we talked to each other on <strong>Discord</strong> to discuss in-game tactics and other fun things. I was using Discord after a long time and was surprised by how much the software had developed.</p>
+<p>For those of you who don't know what Discord is, it is a platform to create communities, ranging from gamers to education and businesses. It is also a VoIP (Voice over IP) application where people can talk to each other. Recently they also added video chat and screen sharing, similar to what you see in Skype, Google Meet and others. Discord has around 250 million registered users right now.</p>
+<p>So my friends and I decided to revamp the Discord server we created long back just for in-game chatting. We added more roles, text channels and voice channels. Roles are basically a defined set of permissions with a name. You can assign roles to people joining your server to control the content they see. We also added some Discord bots, like music bots and moderation bots. So what are Discord bots?</p>
+<p>Discord bots are bots that run only on Discord. They help with moderation, chat systems, audio streaming and much more. Music bots can play songs from your Spotify playlist, YouTube and so on. Game bots provide entertainment in the server. Moderation bots automate things like spam control and player moderation (kick/ban/mute).</p>
+<p>After I invited various bots into my server, I grew curious about how they work and how they are made. I found the documentation for <a href="https://discord.js.org/#/" target="_blank" rel="noopener noreferrer">Discord.js</a>, the library used to create a Discord bot, and did some research.</p>
+<p>So let's get down to business and create our first Discord bot.</p>
+<h2><a href="#how-i-created-my-first-discord-bot">Prerequisites</a></h2>
+<h3>Dependencies</h3>
+<ul><li>This article expects you to have minimum knowledge of creating Node applications.</li><li>Node installed (version 12.18 or above).</li><li>The discord.js node module.</li></ul>
+<h3>Working directory</h3>
+<p>Create a Node application with the discord.js module imported. We will expand the file structure as we develop the bot.</p>
+<h2>Creating the application</h2>
+<p>Go to the <a href="https://discord.com/developers" target="_blank" rel="noopener noreferrer">Discord Developer Portal</a> and create a new application. The name of the application will be the name of the bot.</p>
+<p>Now in the <strong>Bot</strong> section, add a bot to your application. Record the secret <em>token</em> in the Bot section somewhere safe, and make sure no one gets access to it.</p>
+<p>Your bot is now registered with Discord!</p>
+<p>Now let's invite the bot to your server. Go to <strong>OAuth2</strong> and check <em>bot</em> in scopes. The URL generated there is the invite link for your newly created bot. Go ahead and invite it to your server!</p>
+<h2>Coding your bot</h2>
+<h3>A short sample</h3>
+<p>Let's start by creating a bot that listens to a single command.</p>
+<p>In your working directory, import the discord.js module. Create the <em>index.js</em> file and enter the following code:</p>
+<pre><code>const Discord = require('discord.js');
 const client = new Discord.Client();
 
 client.on('ready', () =&gt; {
@@ -97,15 +81,15 @@ client.on('message', msg =&gt; {
 });
 
 client.login('secret token here');</code></pre>
-<p class="entry-body">This is a simple snippet that makes the bot listen for the command "ping" and reply "pong" to it.</p>
-<p class="entry-body">What this code does is import the <em>discord.js</em> module, then create an instance of a Discord <code>client</code>. The ready event is crucial: only after it fires will your bot start reacting to information. After that, there is a listener for the "ping" command and the reply for it.</p>
-<p class="entry-body">Earlier we recorded a secret token from the bot page. Put it in the client login field.</p>
-<p class="entry-body">Now run the code. The bot is online. Since we've already invited it to our server, test it out there!</p>
-<h3 class="post-h post-h3">A deeper look</h3>
-<p class="entry-body">Now that we've created a simple bot, let's look at it more closely. This code only works for a single command, and there are lots of other things that can be added to the bot. It is better to follow a basic structure so more commands and events can be added.</p>
-<p class="entry-body">I've created a Discord bot boilerplate and uploaded it to this git repo: <a href="https://github.com/accubits-tech/discord-bot" target="_blank" rel="noopener noreferrer">Discord Bot Boilerplate</a></p>
-<p class="entry-body">After you've cloned the repository, let's take a look at the <em>index.js</em> file.</p>
-<pre class="code"><code>const {
+<p>This is a simple snippet that makes the bot listen for the command "ping" and reply "pong" to it.</p>
+<p>What this code does is import the <em>discord.js</em> module, then create an instance of a Discord <code>client</code>. The ready event is crucial: only after it fires will your bot start reacting to information. After that, there is a listener for the "ping" command and the reply for it.</p>
+<p>Earlier we recorded a secret token from the bot page. Put it in the client login field.</p>
+<p>Now run the code. The bot is online. Since we've already invited it to our server, test it out there!</p>
+<h3>A deeper look</h3>
+<p>Now that we've created a simple bot, let's look at it more closely. This code only works for a single command, and there are lots of other things that can be added to the bot. It is better to follow a basic structure so more commands and events can be added.</p>
+<p>I've created a Discord bot boilerplate and uploaded it to this git repo: <a href="https://github.com/accubits-tech/discord-bot" target="_blank" rel="noopener noreferrer">Discord Bot Boilerplate</a></p>
+<p>After you've cloned the repository, let's take a look at the <em>index.js</em> file.</p>
+<pre><code>const {
     token,
     prefix
 } = require("./config");
@@ -127,11 +111,11 @@ commands.run(client);
 const events = require("./structures/events");
 events.run(client);
 client.login(token);</code></pre>
-<p class="entry-body">In this code, we take the <em>token</em> and <em>prefix</em> from config.json. The prefix is needed to recognize commands among the other messages users send to the text channel. The default prefix in this code is "_", so a command is invoked by typing <code>_command</code>.</p>
-<p class="entry-body">The Client and Collection are taken from the <em>discord.js</em> module. The Collection utility class extends JavaScript's native <code>Map</code> class, so it has all the features of <code>Map</code> and more. The next lines create a <code>client</code> instance and disable some unwanted events like the "typing start" event.</p>
-<p class="entry-body">The prefix is loaded and set as the default prefix of the client. A collection is created for the commands. We get the list of commands from the file <em>command.js</em> and the list of events from <em>events.js</em>, and we'll discuss those files next. We add these commands and events to the <code>client</code> and start it with <code>client.login</code>.</p>
-<p class="entry-body">Now let's check out the <em>command.js</em> file in the structures directory of the repo:</p>
-<pre class="code"><code>const { readdirSync } = require("fs");
+<p>In this code, we take the <em>token</em> and <em>prefix</em> from config.json. The prefix is needed to recognize commands among the other messages users send to the text channel. The default prefix in this code is "_", so a command is invoked by typing <code>_command</code>.</p>
+<p>The Client and Collection are taken from the <em>discord.js</em> module. The Collection utility class extends JavaScript's native <code>Map</code> class, so it has all the features of <code>Map</code> and more. The next lines create a <code>client</code> instance and disable some unwanted events like the "typing start" event.</p>
+<p>The prefix is loaded and set as the default prefix of the client. A collection is created for the commands. We get the list of commands from the file <em>command.js</em> and the list of events from <em>events.js</em>, and we'll discuss those files next. We add these commands and events to the <code>client</code> and start it with <code>client.login</code>.</p>
+<p>Now let's check out the <em>command.js</em> file in the structures directory of the repo:</p>
+<pre><code>const { readdirSync } = require("fs");
 const { join } = require("path");
 const filePath = join(__dirname, "..", "commands");
 
@@ -143,9 +127,9 @@ module.exports.run = (client) =&gt; {
 
     console.log(`Loaded ${client.commands.size} commands!`);
 }</code></pre>
-<p class="entry-body">This file takes the list of all the commands in the <em>commands</em> directory. To add more commands to the bot, all you have to do is add the code to the <em>commands</em> directory and they are added to the client. The code also prints the number of commands loaded.</p>
-<p class="entry-body">The <em>events.js</em> file is similar to <em>command.js</em>. It lists all the events in the <em>events</em> directory of the repo and prints the number of events loaded.</p>
-<pre class="code"><code>const { readdirSync } = require("fs");
+<p>This file takes the list of all the commands in the <em>commands</em> directory. To add more commands to the bot, all you have to do is add the code to the <em>commands</em> directory and they are added to the client. The code also prints the number of commands loaded.</p>
+<p>The <em>events.js</em> file is similar to <em>command.js</em>. It lists all the events in the <em>events</em> directory of the repo and prints the number of events loaded.</p>
+<pre><code>const { readdirSync } = require("fs");
 const { join } = require("path");
 const filePath = join(__dirname, "..", "events");
 
@@ -158,9 +142,9 @@ module.exports.run = (client) =&gt; {
     }
     console.log(`Loaded ${eventFiles.length} events!`);
 }</code></pre>
-<h3 class="post-h post-h3">Events</h3>
-<p class="entry-body">Let's check out the events in the <em>events</em> directory. The first event, <em>message</em>, triggers whenever a message is sent in any channel of a server.</p>
-<pre class="code"><code>module.exports = async (client, message) =&gt; {
+<h3>Events</h3>
+<p>Let's check out the events in the <em>events</em> directory. The first event, <em>message</em>, triggers whenever a message is sent in any channel of a server.</p>
+<pre><code>module.exports = async (client, message) =&gt; {
     if (!message.guild || message.author.bot) return;
     const args = message.content.split(/ +/g);
     const command = args.shift().slice(1).toLowerCase();
@@ -168,13 +152,13 @@ module.exports.run = (client) =&gt; {
     if(!cmd) return;
     cmd.run(client, message, args);
 }</code></pre>
-<p class="entry-body">Whenever a message is sent, the bot checks whether it was sent to the bot individually or by the bot itself. The event is ignored in either case.</p>
-<p class="entry-body">Next, the bot checks the prefix of the message against the prefix defined in the client. This is how a bot recognizes commands sent to the server. It gets the matching command from the client's command list and runs it.</p>
-<p class="entry-body">The message event can be modified to let the bot record how active each person in the server is. It can also be used to create an XP/level system.</p>
-<p class="entry-body">The other event is <em>ready</em>, which is invoked whenever the bot comes up.</p>
-<h3 class="post-h post-h3">Commands</h3>
-<p class="entry-body">The commands directory has a single command, <em>ping</em>. It is similar to the earlier ping command, but it also returns the user's ping in the reply.</p>
-<pre class="code"><code>module.exports.run = (client, message, args) =&gt; {
+<p>Whenever a message is sent, the bot checks whether it was sent to the bot individually or by the bot itself. The event is ignored in either case.</p>
+<p>Next, the bot checks the prefix of the message against the prefix defined in the client. This is how a bot recognizes commands sent to the server. It gets the matching command from the client's command list and runs it.</p>
+<p>The message event can be modified to let the bot record how active each person in the server is. It can also be used to create an XP/level system.</p>
+<p>The other event is <em>ready</em>, which is invoked whenever the bot comes up.</p>
+<h3>Commands</h3>
+<p>The commands directory has a single command, <em>ping</em>. It is similar to the earlier ping command, but it also returns the user's ping in the reply.</p>
+<pre><code>module.exports.run = (client, message, args) =&gt; {
     message.reply(`Pong! ${client.ws.ping.toFixed(2)}ms`);
 }
 
@@ -183,29 +167,72 @@ module.exports.help = {
     description: "Just a Ping",
     private: false
 }</code></pre>
-<p class="entry-body">Every command has its own description and name. The <code>private</code> parameter restricts which kinds of users can use the command, and you can add more parameters to specify exactly who has access.</p>
-<p class="entry-body">This is a basic structure you can follow to create your own Discord bot with multiple commands and events.</p>
-<h2 class="post-h">Dev notes</h2>
-<ul class="entry-points"><li>Adding a database to the bot's code is a good way to record data such as level system/XP, user activity and so on.</li><li>Scheduled scripts can send a morning message or birthday wishes if the data is available.</li><li>Adding NLP features can make the bot more intelligent, almost like a human manager for the server.</li><li>Commands can also fetch the latest information from websites using web scraping.</li><li>A cheat sheet of Discord's event listeners can be found <a href="https://gist.github.com/koad/316b265a91d933fd1b62dddfcc3ff584" target="_blank" rel="noopener noreferrer">here</a>.</li></ul>
-<h2 class="post-h">Conclusion</h2>
-<p class="entry-body">If you want to expand your bot, you can implement more commands and events by checking the documentation for <a href="https://discord.js.org/#/" target="_blank" rel="noopener noreferrer">discord.js</a>, which is well structured. There's also the <a href="https://discord.com/developers/docs/intro" target="_blank" rel="noopener noreferrer">Discord API documentation</a> if you want to look into other parts of the Discord API. While creating a bot, <a href="https://github.com/meew0/discord-bot-best-practices/blob/master/README.md" target="_blank" rel="noopener noreferrer">this set of guidelines</a> can help you build a better one.</p>
-<p class="entry-body">After using Discord for some time now, I prefer it over other communication apps like Skype and Google Meet because of its attractive UI and ease of use. Large communities are hard to manage, but with Discord bots, moderation and entertainment can be automated.</p>
-<h2 class="post-h">References</h2>
-<ul class="entry-points"><li><a href="https://discord.js.org/#/" target="_blank" rel="noopener noreferrer">discord.js documentation</a></li><li><a href="https://gist.github.com/D3vilsnar3/4a383468d1fd6b970430647f7640c13b" target="_blank" rel="noopener noreferrer">My gist</a></li><li><a href="https://discord.com/developers/docs/intro" target="_blank" rel="noopener noreferrer">Discord API documentation</a></li></ul>
-<p class="entry-body">Originally published on <a href="https://medium.com/@thewholeworldfun/how-i-created-my-first-discord-bot-using-javascript-b6d48385751a" target="_blank" rel="noopener noreferrer">Medium</a>.</p>
-    <p class="entry-metric"># javascript, discord, nodejs · 7 min read</p>
+<p>Every command has its own description and name. The <code>private</code> parameter restricts which kinds of users can use the command, and you can add more parameters to specify exactly who has access.</p>
+<p>This is a basic structure you can follow to create your own Discord bot with multiple commands and events.</p>
+<h2>Dev notes</h2>
+<ul><li>Adding a database to the bot's code is a good way to record data such as level system/XP, user activity and so on.</li><li>Scheduled scripts can send a morning message or birthday wishes if the data is available.</li><li>Adding NLP features can make the bot more intelligent, almost like a human manager for the server.</li><li>Commands can also fetch the latest information from websites using web scraping.</li><li>A cheat sheet of Discord's event listeners can be found <a href="https://gist.github.com/koad/316b265a91d933fd1b62dddfcc3ff584" target="_blank" rel="noopener noreferrer">here</a>.</li></ul>
+<h2>Conclusion</h2>
+<p>If you want to expand your bot, you can implement more commands and events by checking the documentation for <a href="https://discord.js.org/#/" target="_blank" rel="noopener noreferrer">discord.js</a>, which is well structured. There's also the <a href="https://discord.com/developers/docs/intro" target="_blank" rel="noopener noreferrer">Discord API documentation</a> if you want to look into other parts of the Discord API. While creating a bot, <a href="https://github.com/meew0/discord-bot-best-practices/blob/master/README.md" target="_blank" rel="noopener noreferrer">this set of guidelines</a> can help you build a better one.</p>
+<p>After using Discord for some time now, I prefer it over other communication apps like Skype and Google Meet because of its attractive UI and ease of use. Large communities are hard to manage, but with Discord bots, moderation and entertainment can be automated.</p>
+<h2>References</h2>
+<ul><li><a href="https://discord.js.org/#/" target="_blank" rel="noopener noreferrer">discord.js documentation</a></li><li><a href="https://gist.github.com/D3vilsnar3/4a383468d1fd6b970430647f7640c13b" target="_blank" rel="noopener noreferrer">My gist</a></li><li><a href="https://discord.com/developers/docs/intro" target="_blank" rel="noopener noreferrer">Discord API documentation</a></li></ul>
+<p>Originally published on <a href="https://medium.com/@thewholeworldfun/how-i-created-my-first-discord-bot-using-javascript-b6d48385751a" target="_blank" rel="noopener noreferrer">Medium</a>.</p>
+      </div>
+    </div>
   </section>
 
-</main>
-
-<footer class="footer">
-  <span>&copy; 2026 Govind Pradeep</span>
+<footer>
+  <span>© 2026 Govind Pradeep</span>
+  <span style="display:flex;gap:16px"><a href="https://www.linkedin.com/in/devilasenare/" target="_blank" rel="noopener">linkedin</a><a href="https://github.com/D3vilsnar3" target="_blank" rel="noopener">github</a><a href="/resume/Govind_Pradeep_Resume.pdf" download>resume</a></span>
 </footer>
 
-<script src="/js/particles.js"></script>
-<script src="/js/asteroids.js"></script>
-<script src="/js/cursor.js"></script>
-<script src="/js/reveal.js"></script>
-<script src="/script.js"></script>
+<script src="/js/gen-art.js?v=my7s400l"></script>
+<script src="/js/cursor.js?v=my7s400l"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{if(!window.GenArt)return;document.querySelectorAll('[data-art]').forEach(el=>{GenArt.mount(el,el.dataset.art,{seed:+(el.dataset.seed||0)})});if(GenArt.background)GenArt.background(document.body)});
+(function(){
+  var nav=document.querySelector('.topnav'),links=nav.querySelector('.links'),logo=nav.querySelector('.logo'),ctrl=nav.querySelector('.nav-ctrl'),btn=document.getElementById('navToggle');
+  function close(){btn.classList.remove('open');links.classList.remove('open');document.body.classList.remove('menu-open');btn.setAttribute('aria-expanded','false')}
+  // Collapse ALL links into the hamburger as soon as any one of them would not fit.
+  function fit(){
+    var wasOpen=links.classList.contains('open');
+    nav.classList.add('fitting');nav.classList.remove('collapsed');
+    var cs=getComputedStyle(nav),avail=nav.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+    var need=logo.scrollWidth+links.scrollWidth+ctrl.scrollWidth+48;
+    if(need>avail||nav.scrollWidth>nav.clientWidth){nav.classList.add('collapsed');if(wasOpen)links.classList.add('open')}else close();
+    void links.offsetWidth;requestAnimationFrame(function(){nav.classList.remove('fitting')});
+  }
+  btn.addEventListener('click',function(){var o=!links.classList.contains('open');btn.classList.toggle('open',o);links.classList.toggle('open',o);document.body.classList.toggle('menu-open',o);btn.setAttribute('aria-expanded',String(o))});
+  links.addEventListener('click',function(e){if(e.target.closest('a'))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  var t,lw=innerWidth;window.addEventListener('resize',function(){if(innerWidth===lw)return;lw=innerWidth;clearTimeout(t);t=setTimeout(fit,60)});
+  fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  // Experience rail: fills as you scroll, dots light up as the line reaches them
+  var rails=[].slice.call(document.querySelectorAll('.timeline'));
+  if(rails.length){
+    var tick=false;
+    function rail(){tick=false;var mid=innerHeight*0.55;rails.forEach(function(tl){var r=tl.querySelector('.timeline-rail'),f=r&&r.querySelector('i');if(!f)return;var b=r.getBoundingClientRect(),pr=Math.max(0,Math.min(1,(mid-b.top)/b.height));f.style.transform='scaleY('+pr+')';tl.querySelectorAll('.tl-dot').forEach(function(d){d.classList.toggle('lit',d.getBoundingClientRect().top<mid)})})}
+    addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(rail)}},{passive:true});addEventListener('resize',rail);rail();
+    if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      document.documentElement.classList.add('reveal-on');
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+      document.querySelectorAll('.tl-item').forEach(function(el){io.observe(el)});
+    }
+  }
+  // Theme
+  var meta=document.querySelector('meta[name=theme-color]');
+  function apply(th){document.documentElement.setAttribute('data-theme',th);if(meta)meta.content=th==='light'?'#f2f1ec':'#050505';window.dispatchEvent(new CustomEvent('themechange',{detail:th}))}
+  apply(document.documentElement.getAttribute('data-theme')||'dark');
+  document.getElementById('themeToggle').addEventListener('click',function(){var th=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';try{localStorage.setItem('d3-theme',th)}catch(e){}apply(th)});
+})();
+</script>
+<script>
+(function(){var l=document.getElementById('loader'),fired=false;if(!l)return;
+function done(){if(fired)return;fired=true;setTimeout(function(){l.classList.add('done');try{sessionStorage.setItem('d3-loaded','1')}catch(e){}},Math.max(0,1000-performance.now()))}
+if(document.documentElement.classList.contains('ld-skip'))l.classList.add('done');else if(document.readyState==='complete')done();else{addEventListener('load',done);setTimeout(done,8000)}
+var logo=document.querySelector('.topnav .logo');if(logo)logo.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();
+try{sessionStorage.setItem('d3-replay','1')}catch(x){}var im=l.querySelector('img');if(im)im.src=im.src;l.style.transition='none';document.documentElement.classList.remove('ld-skip');l.classList.remove('done');void l.offsetWidth;l.style.transition='';
+setTimeout(function(){location.href=logo.getAttribute('href')||'/'},80)})})();
+</script>
 </body>
 </html>
