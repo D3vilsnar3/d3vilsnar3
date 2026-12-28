@@ -1,0 +1,12 @@
+<p class="entry-body">Turns recorded team calls into transcripts, minutes and action items. Calls mix English and Malayalam, often in the same sentence. A recorder on an always-on machine checks for new recordings every 15 minutes, downloads them, trims silence, and transcribes with an Indic-language speech model.</p>
+
+<p class="entry-body">Speakers are named by voiceprint, and minutes and action items are written on AWS Bedrock with a multi-pass check for anything missed. A chat bot delivers the result to the channel the meeting was held in, or by direct message to attendees for meetings outside any chat. Anything ambiguous delivers nothing and raises an alert. The recording is deleted once the minutes exist.</p>
+
+<p class="entry-body">A daily tracker of pending action items, a per-call cost log, and a delivery rule kept in a single file make it cheap to run and easy to reason about.</p>
+
+<ul class="entry-points">
+  <li>Code-mixed English–Malayalam transcription with silence trimming</li>
+  <li>Voiceprint-based speaker naming</li>
+  <li>Bedrock minutes and action items, prompt caching, fallback model</li>
+  <li>Recordings deleted after processing; ambiguous delivery alerts instead of guessing</li>
+</ul>

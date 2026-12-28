@@ -1,0 +1,10 @@
+<p class="entry-body">A personal finance tracker that builds itself from bank and credit card emails. Regex templates are the primary, offline parser (six real formats verified field by field). Emails that do not match fall back to a cloud LLM the user supplies a key for, or land in a review list.</p>
+
+<p class="entry-body">The first build was native iOS in SwiftUI: Gmail OAuth, registration-driven sync so nothing is read until a card is added, per-card billing cycles, Swift Charts dashboards and App Intents, with bank logos bundled for 34 Indian issuers. I paused the native app and am moving to a web app plus small server, because iOS distribution friction was costing more than the product. The open problem, reliable detection of financial emails across banks, is independent of the platform and is tracked separately.</p>
+
+<ul class="entry-points">
+  <li>Template-first parsing with LLM fallback and a review list</li>
+  <li>Privacy by design: zero mailbox reads until a card is registered</li>
+  <li>SwiftUI + SwiftData prototype with dashboards and App Intents</li>
+  <li>Honest status: native app paused, web rebuild in progress</li>
+</ul>

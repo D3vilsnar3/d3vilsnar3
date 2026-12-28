@@ -1,6 +1,6 @@
 <p class="cmd"><span class="prompt">$</span> ps aux --systems</p>
     <h2 class="page-title">Systems I've built</h2>
-    <p class="section-note"># seven systems, live or run to completion — not demos</p>
+    <p class="section-note"># ten systems, live or run to completion — not demos</p>
 
     <div class="listing">
 
@@ -72,6 +72,27 @@
         logic.</p>
         <p class="entry-metric"># 22,000+ profiles and posts collected across 5 platforms</p>
       </article>
+      <article class="entry" id="pod-engine">
+        <p class="entry-head"><span class="tag tag-run">[run]</span> <span class="path"><a class="entry-link" href="/systems/pod-engine/">Engagement Pod Orchestrator</a></span></p>
+        <p class="pipeline">Post detected <span class="arrow">-&gt;</span> AI drafts comment in member&#39;s voice <span class="arrow">-&gt;</span> Member&#39;s own browser engages</p>
+        <p class="entry-body">An orchestrator for a group of professionals who engage with each other's posts on a professional network. A model on AWS Bedrock drafts each comment in that member's own voice, then the member's own browser on their own machine, logged in as themselves, likes and comments at a human pace. Nothing runs from a shared account.</p>
+        <p class="entry-metric"># native Mac app with signed, notarized releases · 117+ tests</p>
+      </article>
+
+      <article class="entry" id="brand-content-pipeline">
+        <p class="entry-head"><span class="tag tag-run">[run]</span> <span class="path"><a class="entry-link" href="/systems/brand-content-pipeline/">Brand Content &amp; Web Pipeline</a></span></p>
+        <p class="pipeline">Site facts <span class="arrow">-&gt;</span> AI writes captions + images <span class="arrow">-&gt;</span> Template-drawn posters <span class="arrow">-&gt;</span> Owner approval</p>
+        <p class="entry-body">Website and social content for a luxury lifestyle concierge brand. The website text is the only source of facts: every post is generated from a structured facts file, so nothing can claim something the site does not.</p>
+        <p class="entry-metric"># 54 studio stills for 18 vehicles · two posts a day</p>
+      </article>
+
+      <article class="entry" id="call-minutes-pipeline">
+        <p class="entry-head"><span class="tag tag-run">[run]</span> <span class="path"><a class="entry-link" href="/systems/call-minutes-pipeline/">Call Minutes Pipeline</a></span></p>
+        <p class="pipeline">Recording found <span class="arrow">-&gt;</span> Speech-to-text <span class="arrow">-&gt;</span> Speakers named by voice <span class="arrow">-&gt;</span> Minutes + action items</p>
+        <p class="entry-body">Turns recorded team calls into transcripts, minutes and action items. Calls mix English and Malayalam, often in the same sentence. A recorder on an always-on machine checks for new recordings every 15 minutes, downloads them, trims silence, and transcribes with an Indic-language speech model.</p>
+        <p class="entry-metric"># runs every 15 minutes, unattended · English–Malayalam mixed speech</p>
+      </article>
+
     </div>
 
     <p class="cmd cmd-spaced"><span class="prompt">$</span> cat archive/accubits-systems.log</p>
@@ -144,6 +165,27 @@
         team, and a scraping service for Talent Acquisition to surface new candidates. Plus the
         back-end and detection module for PPE (Personal Protective Equipment) kit detection.</p>
         <p class="entry-metric"># the long tail — smaller builds, same instinct</p>
+      </article>
+
+    </div>
+
+    <p class="cmd cmd-spaced"><span class="prompt">$</span> cat personal/projects.log</p>
+    <p class="section-note"># built for myself, outside any employer</p>
+
+    <div class="listing">
+
+      <article class="entry" id="moneywer">
+        <p class="entry-head"><span class="tag tag-warn">[wip]</span> <span class="path"><a class="entry-link" href="/systems/moneywer/">MoneyWer</a></span></p>
+        <p class="pipeline">Bank &amp; card emails <span class="arrow">-&gt;</span> Template + LLM parsing <span class="arrow">-&gt;</span> Categorised transactions <span class="arrow">-&gt;</span> Dashboards</p>
+        <p class="entry-body">A personal finance tracker that builds itself from bank and credit card emails. Regex templates are the primary, offline parser (six real formats verified field by field). Emails that do not match fall back to a cloud LLM the user supplies a key for, or land in a review list.</p>
+        <p class="entry-metric"># personal project · 34 bank issuers · paused native iOS, moving to web</p>
+      </article>
+
+      <article class="entry" id="home-systems">
+        <p class="entry-head"><span class="tag tag-run">[run]</span> <span class="path"><a class="entry-link" href="/systems/home-systems/">Home Systems</a></span></p>
+        <p class="pipeline">Tailscale network <span class="arrow">-&gt;</span> Wake-on-LAN relay <span class="arrow">-&gt;</span> Remote agents <span class="arrow">-&gt;</span> Synced notes</p>
+        <p class="entry-body">The personal infrastructure that everything else is built and run on. Home machines sit on a Tailscale network with a Wake-on-LAN relay, so a sleeping PC can be woken from anywhere. Claude Remote Control and a headless Obsidian run on a CachyOS box, and iCloud syncs through rclone.</p>
+        <p class="entry-metric"># personal project · always-on home machines</p>
       </article>
 
     </div>

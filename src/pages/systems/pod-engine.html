@@ -1,0 +1,12 @@
+<p class="entry-body">An orchestrator for a group of professionals who engage with each other's posts on a professional network. A model on AWS Bedrock drafts each comment in that member's own voice, then the member's own browser on their own machine, logged in as themselves, likes and comments at a human pace. Nothing runs from a shared account.</p>
+
+<p class="entry-body">The server is standard-library Python with hand-written request signing for Bedrock, SQLite storage and a job state machine with pacing and reciprocity rules. Members install a native macOS menu-bar app (signed and notarized, shipped through a release pipeline with join codes) that drives their own browser over the DevTools protocol, with no Playwright or Node in the shipped app. A later Premium tier added lead-liking and home-feed liking, rehearsal-mode first.</p>
+
+<p class="entry-body">Failures alert instead of failing silently: eight alert kinds are relayed to a team chat channel. Real-world runs surfaced bugs the tests never would, such as a missing comment button and sessions being ended after background reads, and each was root-caused and fixed.</p>
+
+<ul class="entry-points">
+  <li>Per-member AI comment drafting on Bedrock, posted from each member's own browser</li>
+  <li>Native macOS menu-bar app with signing, notarization and a release pipeline</li>
+  <li>Job state machine, pacing and reciprocity rules, 8 alert kinds</li>
+  <li>Standard-library Python: hand-written SigV4, CDP client, SQLite</li>
+</ul>

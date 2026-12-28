@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Call Minutes Pipeline — Govind Pradeep</title>
+<meta name="description" content="Call Minutes Pipeline — runs every 15 minutes, unattended · English–Malayalam mixed speech" />
+<link rel="canonical" href="https://d3vilsnar3.com/systems/call-minutes-pipeline/" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#222124">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="inner">
+
+<canvas id="particles" aria-hidden="true"></canvas>
+<canvas id="asteroids" aria-hidden="true"></canvas>
+<canvas id="projicons" data-icon="waveform" aria-hidden="true"></canvas>
+
+
+<header class="topbar">
+  <a href="/" class="topbar-name" id="replayIntro"><span>Govind Pradeep</span></a>
+  <div class="topbar-right">
+    <a class="topbar-cta" href="/contact/">contact me</a>
+    <button type="button" class="hamburger" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<nav class="nav-menu" id="navMenu" aria-label="Sections" hidden>
+  <div class="nav-inner">
+  <div class="nav-main">
+  <a href="/capabilities/">capabilities</a>
+  <a href="/systems/" class="is-active">systems</a>
+  <a href="/experience/">experience</a>
+  <a href="/about/">about</a>
+  <a href="https://blog.d3vilsnar3.com/">blog</a>
+  <a href="/contact/">contact</a>
+  <a class="nav-cta" href="/book">let's talk for 30m</a>
+    <span class="theme-toggle" role="group" aria-label="Theme">
+      <span class="dim">theme:</span>
+      <button type="button" class="theme-opt" data-theme-choice="dark">dark</button>
+      <button type="button" class="theme-opt" data-theme-choice="light">light</button>
+    </span>
+  </div>
+  <div class="nav-side">
+    <p class="nav-side-title">quick links</p>
+    <a href="https://www.linkedin.com/in/devilasenare/" target="_blank" rel="noopener noreferrer">linkedin <span class="ext" aria-hidden="true">-&gt;</span></a>
+    <a href="https://github.com/D3vilsnar3" target="_blank" rel="noopener noreferrer">github <span class="ext" aria-hidden="true">-&gt;</span></a>
+    <a href="/resume/Govind_Pradeep_Resume.pdf" download>resume <span class="ext" aria-hidden="true">pdf</span></a>
+  </div>
+  </div>
+</nav>
+
+<main id="top">
+<p class="cmd backlink"><a href="/systems/"><span class="back-arrow" aria-hidden="true">&#8592;</span><span class="prompt">$</span> cd ..<span class="dim"> # back to systems</span></a></p>
+
+  <section class="block" id="call-minutes-pipeline">
+<p class="entry-head"><span class="tag tag-run">[run]</span> <span class="path">Call Minutes Pipeline</span></p>
+    <p class="pipeline">Recording found <span class="arrow">-&gt;</span> Speech-to-text <span class="arrow">-&gt;</span> Speakers named by voice <span class="arrow">-&gt;</span> Minutes + action items</p>
+    <h1 class="page-title">Call Minutes Pipeline</h1>
+<p class="entry-body">Turns recorded team calls into transcripts, minutes and action items. Calls mix English and Malayalam, often in the same sentence. A recorder on an always-on machine checks for new recordings every 15 minutes, downloads them, trims silence, and transcribes with an Indic-language speech model.</p>
+
+<p class="entry-body">Speakers are named by voiceprint, and minutes and action items are written on AWS Bedrock with a multi-pass check for anything missed. A chat bot delivers the result to the channel the meeting was held in, or by direct message to attendees for meetings outside any chat. Anything ambiguous delivers nothing and raises an alert. The recording is deleted once the minutes exist.</p>
+
+<p class="entry-body">A daily tracker of pending action items, a per-call cost log, and a delivery rule kept in a single file make it cheap to run and easy to reason about.</p>
+
+<ul class="entry-points">
+  <li>Code-mixed English–Malayalam transcription with silence trimming</li>
+  <li>Voiceprint-based speaker naming</li>
+  <li>Bedrock minutes and action items, prompt caching, fallback model</li>
+  <li>Recordings deleted after processing; ambiguous delivery alerts instead of guessing</li>
+</ul>
+    <p class="entry-metric"># runs every 15 minutes, unattended · English–Malayalam mixed speech</p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span>&copy; 2026 Govind Pradeep</span>
+</footer>
+
+<script src="/js/particles.js"></script>
+<script src="/js/asteroids.js"></script>
+<script src="/js/project-icons.js"></script>
+<script src="/js/cursor.js"></script>
+<script src="/js/reveal.js"></script>
+<script src="/script.js"></script>
+</body>
+</html>

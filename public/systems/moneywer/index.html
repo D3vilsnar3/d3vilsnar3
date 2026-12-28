@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MoneyWer — Govind Pradeep</title>
+<meta name="description" content="MoneyWer — personal project · 34 bank issuers · paused native iOS, moving to web" />
+<link rel="canonical" href="https://d3vilsnar3.com/systems/moneywer/" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#222124">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="inner">
+
+<canvas id="particles" aria-hidden="true"></canvas>
+<canvas id="asteroids" aria-hidden="true"></canvas>
+<canvas id="projicons" data-icon="mail" aria-hidden="true"></canvas>
+
+
+<header class="topbar">
+  <a href="/" class="topbar-name" id="replayIntro"><span>Govind Pradeep</span></a>
+  <div class="topbar-right">
+    <a class="topbar-cta" href="/contact/">contact me</a>
+    <button type="button" class="hamburger" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<nav class="nav-menu" id="navMenu" aria-label="Sections" hidden>
+  <div class="nav-inner">
+  <div class="nav-main">
+  <a href="/capabilities/">capabilities</a>
+  <a href="/systems/" class="is-active">systems</a>
+  <a href="/experience/">experience</a>
+  <a href="/about/">about</a>
+  <a href="https://blog.d3vilsnar3.com/">blog</a>
+  <a href="/contact/">contact</a>
+  <a class="nav-cta" href="/book">let's talk for 30m</a>
+    <span class="theme-toggle" role="group" aria-label="Theme">
+      <span class="dim">theme:</span>
+      <button type="button" class="theme-opt" data-theme-choice="dark">dark</button>
+      <button type="button" class="theme-opt" data-theme-choice="light">light</button>
+    </span>
+  </div>
+  <div class="nav-side">
+    <p class="nav-side-title">quick links</p>
+    <a href="https://www.linkedin.com/in/devilasenare/" target="_blank" rel="noopener noreferrer">linkedin <span class="ext" aria-hidden="true">-&gt;</span></a>
+    <a href="https://github.com/D3vilsnar3" target="_blank" rel="noopener noreferrer">github <span class="ext" aria-hidden="true">-&gt;</span></a>
+    <a href="/resume/Govind_Pradeep_Resume.pdf" download>resume <span class="ext" aria-hidden="true">pdf</span></a>
+  </div>
+  </div>
+</nav>
+
+<main id="top">
+<p class="cmd backlink"><a href="/systems/"><span class="back-arrow" aria-hidden="true">&#8592;</span><span class="prompt">$</span> cd ..<span class="dim"> # back to systems</span></a></p>
+
+  <section class="block" id="moneywer">
+<p class="entry-head"><span class="tag tag-warn">[wip]</span> <span class="path">MoneyWer</span></p>
+    <p class="pipeline">Bank &amp; card emails <span class="arrow">-&gt;</span> Template + LLM parsing <span class="arrow">-&gt;</span> Categorised transactions <span class="arrow">-&gt;</span> Dashboards</p>
+    <h1 class="page-title">MoneyWer</h1>
+<p class="entry-body">A personal finance tracker that builds itself from bank and credit card emails. Regex templates are the primary, offline parser (six real formats verified field by field). Emails that do not match fall back to a cloud LLM the user supplies a key for, or land in a review list.</p>
+
+<p class="entry-body">The first build was native iOS in SwiftUI: Gmail OAuth, registration-driven sync so nothing is read until a card is added, per-card billing cycles, Swift Charts dashboards and App Intents, with bank logos bundled for 34 Indian issuers. I paused the native app and am moving to a web app plus small server, because iOS distribution friction was costing more than the product. The open problem, reliable detection of financial emails across banks, is independent of the platform and is tracked separately.</p>
+
+<ul class="entry-points">
+  <li>Template-first parsing with LLM fallback and a review list</li>
+  <li>Privacy by design: zero mailbox reads until a card is registered</li>
+  <li>SwiftUI + SwiftData prototype with dashboards and App Intents</li>
+  <li>Honest status: native app paused, web rebuild in progress</li>
+</ul>
+    <p class="entry-metric"># personal project · 34 bank issuers · paused native iOS, moving to web</p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span>&copy; 2026 Govind Pradeep</span>
+</footer>
+
+<script src="/js/particles.js"></script>
+<script src="/js/asteroids.js"></script>
+<script src="/js/project-icons.js"></script>
+<script src="/js/cursor.js"></script>
+<script src="/js/reveal.js"></script>
+<script src="/script.js"></script>
+</body>
+</html>

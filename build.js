@@ -82,6 +82,16 @@ const PROJECTS = [
     pipeline: "Browser extension <span class=\"arrow\">-&gt;</span> Local server <span class=\"arrow\">-&gt;</span> Deduplicated dataset",
     metric: "22,000+ profiles and posts collected across 5 platforms" },
 
+  { slug: "pod-engine", title: "Engagement Pod Orchestrator", status: "run", icon: "network",
+    pipeline: "Post detected <span class=\"arrow\">-&gt;</span> AI drafts comment in member&#39;s voice <span class=\"arrow\">-&gt;</span> Member&#39;s own browser engages",
+    metric: "native Mac app with signed, notarized releases · 117+ tests" },
+  { slug: "brand-content-pipeline", title: "Brand Content &amp; Web Pipeline", status: "run", icon: "camera",
+    pipeline: "Site facts <span class=\"arrow\">-&gt;</span> AI writes captions + images <span class=\"arrow\">-&gt;</span> Template-drawn posters <span class=\"arrow\">-&gt;</span> Owner approval",
+    metric: "54 studio stills for 18 vehicles · two posts a day" },
+  { slug: "call-minutes-pipeline", title: "Call Minutes Pipeline", status: "run", icon: "waveform",
+    pipeline: "Recording found <span class=\"arrow\">-&gt;</span> Speech-to-text <span class=\"arrow\">-&gt;</span> Speakers named by voice <span class=\"arrow\">-&gt;</span> Minutes + action items",
+    metric: "runs every 15 minutes, unattended · English–Malayalam mixed speech" },
+
   { slug: "deep-listening", title: "Deep Listening", status: "ok", icon: "waveform", archive: true,
     pipeline: "Surveys &amp; uploads <span class=\"arrow\">-&gt;</span> Multi-modal extraction <span class=\"arrow\">-&gt;</span> Fine-tuned LLM <span class=\"arrow\">-&gt;</span> Vector retrieval",
     metric: "text, image, audio and video in one extraction pipeline" },
@@ -103,6 +113,13 @@ const PROJECTS = [
   { slug: "other-projects", title: "Other Projects", status: "ok", icon: "gear", archive: true,
     pipeline: null,
     metric: "the long tail — smaller builds, same instinct" },
+
+  { slug: "moneywer", title: "MoneyWer", status: "wip", icon: "mail", personal: true,
+    pipeline: "Bank &amp; card emails <span class=\"arrow\">-&gt;</span> Template + LLM parsing <span class=\"arrow\">-&gt;</span> Categorised transactions <span class=\"arrow\">-&gt;</span> Dashboards",
+    metric: "personal project · 34 bank issuers · paused native iOS, moving to web" },
+  { slug: "home-systems", title: "Home Systems", status: "run", icon: "gear", personal: true,
+    pipeline: "Tailscale network <span class=\"arrow\">-&gt;</span> Wake-on-LAN relay <span class=\"arrow\">-&gt;</span> Remote agents <span class=\"arrow\">-&gt;</span> Synced notes",
+    metric: "personal project · always-on home machines" },
 ];
 
 const STATUS_TAG = { ok: "[ok]", wip: "[wip]", run: "[run]" };
