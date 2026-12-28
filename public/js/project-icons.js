@@ -144,7 +144,7 @@
   var draw = ICONS[iconName];
   if (!draw) return;
 
-  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var dpr = Math.min(window.devicePixelRatio || 1, 1.25);
   var W = 0, H = 0, marginW = 0;
   var items = [];
 
@@ -194,6 +194,8 @@
   }
 
   function frame() {
+    requestAnimationFrame(frame);
+    if (document.hidden) return;
     ctx.clearRect(0, 0, W, H);
     if (items.length) {
       var rgb = color();
@@ -217,7 +219,6 @@
         ctx.restore();
       }
     }
-    requestAnimationFrame(frame);
   }
 
   window.addEventListener("resize", resize);

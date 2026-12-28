@@ -13,7 +13,7 @@
   if (!ctx) return;
 
   var W = 0, H = 0;
-  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var dpr = 1; // tiny dim dots don't need retina resolution
   var stars = [];
   var visible = true;
 
@@ -56,6 +56,7 @@
 
   function frame(dt, now) {
     ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "rgb(" + colors.dot + ")";
     for (var i = 0; i < stars.length; i++) {
       var s = stars[i];
       s.x += s.vx * dt;
@@ -68,19 +69,21 @@
 
       var twinkle = 0.72 + 0.28 * Math.sin(s.tw + now * 0.001 * s.tws);
       var alpha = Math.min(colors.maxA, s.a * twinkle);
-      ctx.fillStyle = "rgba(" + colors.dot + "," + alpha.toFixed(3) + ")";
+      ctx.globalAlpha = alpha;
       ctx.beginPath();
       ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
       ctx.fill();
     }
+    ctx.globalAlpha = 1;
   }
 
   var last = performance.now();
   function loop(now) {
-    var dt = Math.min((now - last) / 1000, 0.05);
-    last = now;
-    if (visible) frame(dt, now);
     requestAnimationFrame(loop);
+    if (!visible || now - last < 32) return; // ~30fps is plenty for a slow drift
+    var dt = Math.min((now - last) / 1000, 0.1);
+    last = now;
+    frame(dt, now);
   }
 
   window.addEventListener("resize", resize, { passive: true });

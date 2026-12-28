@@ -44,6 +44,7 @@
   // not independent spawned blobs — so it reads as a smooth line, not noise
   var TRAIL_MS = 260;
   var points = [];
+  var trailDirty = false;
 
   window.addEventListener(
     "mousemove",
@@ -67,31 +68,50 @@
 
   function frame() {
     requestAnimationFrame(frame);
-    if (!moved) return;
+    if (!moved || document.hidden) return;
 
     // ease the dot toward the raw pointer position every frame — this is
     // what makes the motion read as fluid rather than a series of jumps
-    dx += (mx - dx) * 0.35;
-    dy += (my - dy) * 0.35;
+    dx += (mx - dx) * 0.6;
+    dy += (my - dy) * 0.6;
     dot.style.transform = "translate3d(" + (dx - 4) + "px," + (dy - 4) + "px,0)";
 
     var now = performance.now();
     while (points.length && now - points[0].t > TRAIL_MS) points.shift();
 
+    if (!points.length) {
+      if (trailDirty) { ctx.clearRect(0, 0, W, H); trailDirty = false; }
+      return; // idle: nothing to repaint
+    }
+    trailDirty = true;
     ctx.clearRect(0, 0, W, H);
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
-    for (var i = 1; i < points.length; i++) {
-      var p0 = points[i - 1], p1 = points[i];
-      var age = (now - p1.t) / TRAIL_MS; // 0 = fresh, 1 = about to expire
-      var t = 1 - age;
-      ctx.beginPath();
-      ctx.moveTo(p0.x, p0.y);
-      ctx.lineTo(p1.x, p1.y);
-      ctx.strokeStyle = hexToRgba(fg, t * 0.5);
-      ctx.lineWidth = 2.5 + t * 6;
+    // group segments into a few age buckets: one path + one stroke per bucket
+    // instead of one per segment, and a cached colour string per bucket
+    var B = 5, n = points.length;
+    for (var b = 0; b < B; b++) {
+      var started = false, tm = 0;
+      for (var i = 1; i < n; i++) {
+        var t = 1 - (now - points[i].t) / TRAIL_MS;
+        if (Math.min(B - 1, Math.max(0, (t * B) | 0)) !== b) continue;
+        if (!started) { ctx.beginPath(); started = true; }
+        ctx.moveTo(points[i - 1].x, points[i - 1].y);
+        ctx.lineTo(points[i].x, points[i].y);
+        tm = t;
+      }
+      if (!started) continue;
+      var q = (b + 0.5) / B;
+      ctx.strokeStyle = bucketColor(b, q);
+      ctx.lineWidth = 2.5 + q * 6;
       ctx.stroke();
     }
+  }
+
+  var bcFg = "", bc = [];
+  function bucketColor(b, q) {
+    if (bcFg !== fg) { bcFg = fg; bc = []; }
+    return bc[b] || (bc[b] = hexToRgba(fg, q * 0.5));
   }
 
   function hexToRgba(hex, a) {

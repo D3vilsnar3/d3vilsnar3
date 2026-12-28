@@ -57,8 +57,8 @@ nav entry, no standalone URL, no sitemap row. `stats.html` is the only one.
 
 ## Canvases and JS
 
-`public/js/` — `particles.js` and `asteroids.js` (2D canvas), `fluid.js`
-(WebGL cursor), `reveal.js` (scroll reveal). All are decorative, behind the
+`public/js/` — `particles.js`, `asteroids.js`, `project-icons.js` and `cursor.js` (2D canvas),
+`reveal.js` (scroll reveal). All are decorative, behind the
 content, `pointer-events: none`, and bail out on `prefers-reduced-motion`.
 
 - `asteroids.js` exposes `window.GPAsteroids`. The ship is confined to a

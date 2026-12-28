@@ -15,7 +15,7 @@
   var ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 1.25);
   var MINT = "98, 217, 168";
   var AMBER = "255, 180, 84";
   var bullets = [], rocks = [], debris = [];
@@ -546,16 +546,21 @@
 
     // ---- bullets: glowing tracer ----
     ctx.save();
-    ctx.shadowColor = "rgba(" + AMBER + ",0.9)";
-    ctx.shadowBlur = 6;
+    // glow = a wider, faint under-stroke (shadowBlur is far slower per frame)
     for (var b = 0; b < bullets.length; b++) {
       var bl = bullets[b];
-      ctx.strokeStyle = "rgba(" + AMBER + ",0.95)";
-      ctx.lineWidth = bl.lance ? 2.6 : 1.6;
+      var tx = bl.x - bl.vx * (bl.lance ? 0.03 : 0.016);
+      var ty = bl.y - bl.vy * (bl.lance ? 0.03 : 0.016);
       ctx.beginPath();
       ctx.moveTo(bl.x, bl.y);
       // the intro shot draws a longer tail, so one round still reads as an event
-      ctx.lineTo(bl.x - bl.vx * (bl.lance ? 0.03 : 0.016), bl.y - bl.vy * (bl.lance ? 0.03 : 0.016));
+      ctx.lineTo(tx, ty);
+      ctx.lineCap = "round";
+      ctx.strokeStyle = "rgba(" + AMBER + ",0.25)";
+      ctx.lineWidth = bl.lance ? 7 : 4.5;
+      ctx.stroke();
+      ctx.strokeStyle = "rgba(" + AMBER + ",0.95)";
+      ctx.lineWidth = bl.lance ? 2.6 : 1.6;
       ctx.stroke();
     }
     ctx.restore();
@@ -571,8 +576,6 @@
     ctx.save();
     ctx.translate(ship.x, ship.y);
     ctx.rotate(ship.angle);
-    ctx.shadowColor = "rgba(" + MINT + ",0.75)";
-    ctx.shadowBlur = 8;
 
     // engine flame, flickering, drawn behind the hull
     if (ship.thrust) {
