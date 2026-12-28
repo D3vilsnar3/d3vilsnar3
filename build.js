@@ -161,7 +161,7 @@ function inline(t) {
 
 function markdown(md) {
   const out = [];
-  const blocks = md.replace(/\r/g, "").split(/\n(?=```)|(?<=```)\n/);
+  const blocks = md.replace(/\r/g, "").split(/(```[^\n]*\n[\s\S]*?\n```)/).filter((b) => b.trim());
   for (const chunk of blocks) {
     if (chunk.startsWith("```")) {
       out.push(`<pre class="code"><code>${esc(chunk.replace(/^```.*\n/, "").replace(/\n?```$/, ""))}</code></pre>`);

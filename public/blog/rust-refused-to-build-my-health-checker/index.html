@@ -68,9 +68,8 @@
 <p class="entry-body">The first version I wrote never built, and that taught me more about Rust than a benchmark would have.</p>
 <h2 class="post-h">The error</h2>
 <p class="entry-body">The script checks the six services in parallel, one thread each. The obvious way is to give every thread access to one shared list and let each push its result onto it. That's what I wrote.</p>
-<pre class="code"><code></code></pre>
-<p class="entry-body">error[E0382]: use of moved value: <code>results</code>   value moved into closure here, in previous iteration of loop</p>
-<pre class="code"><code></code></pre>
+<pre class="code"><code>error[E0382]: use of moved value: `results`
+  value moved into closure here, in previous iteration of loop</code></pre>
 <p class="entry-body">Most languages would let that compile. Several threads would write to the same list, and some day a result would go missing and I'd have no idea why. Rust wouldn't build it. The fix was to have each thread send its result back over a channel while the main thread collects them. That version compiled and reported on all six services.</p>
 <h2 class="post-h">Why that matters</h2>
 <p class="entry-body">Rust enforces one rule at compile time: data can be shared or changed, never both at once, and every value has exactly one owner. There's no garbage collector, so nothing cleans up behind your back at runtime. The compiler does the checking before the program exists.</p>
