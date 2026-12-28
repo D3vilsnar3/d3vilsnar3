@@ -71,6 +71,7 @@
 <pre class="code"><code>error[E0382]: use of moved value: `results`
   value moved into closure here, in previous iteration of loop</code></pre>
 <p class="entry-body">Most languages would let that compile. Several threads would write to the same list, and some day a result would go missing and I'd have no idea why. Rust wouldn't build it. The fix was to have each thread send its result back over a channel while the main thread collects them. That version compiled and reported on all six services.</p>
+<figure class="post-figure"><img src="code.jpg" alt="A Rust borrow-checker example that fails at compile time, where the equivalent C++ would fail at runtime" loading="lazy"></figure>
 <h2 class="post-h">Why that matters</h2>
 <p class="entry-body">Rust enforces one rule at compile time: data can be shared or changed, never both at once, and every value has exactly one owner. There's no garbage collector, so nothing cleans up behind your back at runtime. The compiler does the checking before the program exists.</p>
 <p class="entry-body">Memory bugs and data races hurt the most in systems code because they're intermittent. The program works until the one run where it doesn't. I'd rather see that failure as a red error in my terminal than as a mystery at 3am in production.</p>

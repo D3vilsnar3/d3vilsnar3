@@ -24,6 +24,8 @@ error[E0382]: use of moved value: `results`
 
 Most languages would let that compile. Several threads would write to the same list, and some day a result would go missing and I'd have no idea why. Rust wouldn't build it. The fix was to have each thread send its result back over a channel while the main thread collects them. That version compiled and reported on all six services.
 
+![A Rust borrow-checker example that fails at compile time, where the equivalent C++ would fail at runtime](code.jpg)
+
 ## Why that matters
 
 Rust enforces one rule at compile time: data can be shared or changed, never both at once, and every value has exactly one owner. There's no garbage collector, so nothing cleans up behind your back at runtime. The compiler does the checking before the program exists.
