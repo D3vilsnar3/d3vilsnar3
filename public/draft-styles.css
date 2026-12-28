@@ -524,3 +524,11 @@ body.menu-open{overflow:hidden}
 .bl-tags{flex-wrap:wrap;min-width:0}
 .bl-foot{gap:12px}
 @media (max-width:600px){.bl-bar{font-size:10px;padding:8px 12px}.bl-body{padding-left:16px;padding-right:16px}}
+
+/* loader progress bar (real load progress, 3s minimum) — sits under the loader GIF */
+.ld-box{width:min(240px,60vw);gap:10px}
+.ld-box img{width:100%}
+.ld-bar{align-self:stretch;height:2px;background:var(--line);overflow:hidden}
+.ld-bar i{display:block;height:100%;background:var(--fg);transform:scaleX(0);transform-origin:left;will-change:transform}
+.ld-row{align-self:stretch;display:flex;justify-content:space-between;align-items:baseline}
+#ldPct{font:400 11px var(--mono);letter-spacing:.15em;color:var(--dim);font-variant-numeric:tabular-nums}

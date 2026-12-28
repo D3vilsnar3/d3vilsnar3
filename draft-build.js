@@ -205,7 +205,7 @@ function shell(title, desc, body, opts = {}) {
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body>
-<div id="loader" aria-hidden="true"><div class="ld-box"><img src="/img/loader.gif?v=${ASSET_V}" alt="" onerror="this.parentNode.classList.add('nogif');this.remove()"><span class="ld-txt">loading<i>.</i><i>.</i><i>.</i></span></div></div>
+<div id="loader" aria-hidden="true"><div class="ld-box"><img src="/img/loader.gif?v=${ASSET_V}" alt="" onerror="this.parentNode.classList.add('nogif');this.remove()"><div class="ld-bar"><i id="ldFill"></i></div><div class="ld-row"><span class="ld-txt">loading<i>.</i><i>.</i><i>.</i></span><span id="ldPct">000%</span></div></div></div>
 <script>try{if(sessionStorage.getItem('d3-replay'))sessionStorage.removeItem('d3-replay');else if(sessionStorage.getItem('d3-loaded'))document.documentElement.classList.add('ld-skip')}catch(e){}</script>
 
 <nav class="topnav">
@@ -275,8 +275,16 @@ document.addEventListener('DOMContentLoaded',()=>{if(!window.GenArt)return;docum
 </script>
 <script>
 (function(){var l=document.getElementById('loader'),fired=false;if(!l)return;
-function done(){if(fired)return;fired=true;setTimeout(function(){l.classList.add('done');try{sessionStorage.setItem('d3-loaded','1')}catch(e){}},Math.max(0,1000-performance.now()))}
-if(document.documentElement.classList.contains('ld-skip'))l.classList.add('done');else if(document.readyState==='complete')done();else{addEventListener('load',done);setTimeout(done,8000)}
+var MIN=3000,fill=document.getElementById('ldFill'),pct=document.getElementById('ldPct'),shown=0,loaded=false;
+var imgs=[].slice.call(document.images).filter(function(i){if(l.contains(i))return false;if(i.getAttribute('loading')!=='lazy')return true;var r=i.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0});
+var fontsOk=false;try{document.fonts.ready.then(function(){fontsOk=true})}catch(e){fontsOk=true}
+function real(){var n=imgs.length+2,d=(fontsOk?1:0)+(loaded?1:0);for(var k=0;k<imgs.length;k++)if(imgs[k].complete)d++;return d/n}
+function finish(){if(fired)return;fired=true;l.classList.add('done');try{sessionStorage.setItem('d3-loaded','1')}catch(e){}}
+var last=performance.now();function tick(){if(fired)return;var t=performance.now(),dt=t-last,r=real(),target=Math.min(r,t/MIN);last=t;
+if(t>8000)target=1;shown+=(target-shown)*(1-Math.exp(-dt/140));if(target-shown<.004)shown=target;
+if(fill)fill.style.transform='scaleX('+shown.toFixed(4)+')';if(pct)pct.textContent=('00'+Math.round(shown*100)).slice(-3)+'%';
+if(shown>=1){setTimeout(finish,250);return}setTimeout(tick,30)}
+if(document.documentElement.classList.contains('ld-skip'))finish();else{if(document.readyState==='complete')loaded=true;else addEventListener('load',function(){loaded=true});tick();setTimeout(finish,8500)}
 var logo=document.querySelector('.topnav .logo');if(logo)logo.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();
 try{sessionStorage.setItem('d3-replay','1')}catch(x){}var im=l.querySelector('img');if(im)im.src=im.src;l.style.transition='none';document.documentElement.classList.remove('ld-skip');l.classList.remove('done');void l.offsetWidth;l.style.transition='';
 setTimeout(function(){location.href=logo.getAttribute('href')||'/'},80)})})();
@@ -540,7 +548,7 @@ function buildProjectPage(proj, idx) {
 ${writeup}
       </div>`;
 
-  const body = sec(proj.slug, content, "short");
+  const body = sec(proj.slug, content, "short", { figs:false }); // project pages: in-house gen-art only, no GIFs
   return shell(
     `${proj.title} — ${NAME}`,
     `${proj.title} — ${proj.metric}`,
@@ -718,9 +726,14 @@ fs.mkdirSync(path.join(OUT, "about"), { recursive: true });
 fs.writeFileSync(path.join(OUT, "about", "index.html"), buildAboutPage());
 console.log("  /about/           <- about"); count++;
 
+
+// Blog pages are served from blog.d3vilsnar3.com, where "/" is the blog itself.
+// Point Home links ("/" and "/#…") at the main site explicitly.
+const MAIN = "https://d3vilsnar3.com";
+const mainHome = (html) => html.replace(/href="\/(#[^"]*)?"/g, (m, h) => `href="${MAIN}/${h || ""}"`);
 // Blog listing
 fs.mkdirSync(path.join(OUT, "blog"), { recursive: true });
-fs.writeFileSync(path.join(OUT, "blog", "index.html"), buildBlogPage());
+fs.writeFileSync(path.join(OUT, "blog", "index.html"), mainHome(buildBlogPage()));
 console.log("  /blog/            <- blog listing"); count++;
 
 // Contact
@@ -737,7 +750,7 @@ for (const post of POSTS) {
   for (const f of fs.readdirSync(srcDir).filter(f => f !== "index.md")) {
     fs.copyFileSync(path.join(srcDir, f), path.join(outDir, f));
   }
-  fs.writeFileSync(path.join(outDir, "index.html"), buildBlogPost(post));
+  fs.writeFileSync(path.join(outDir, "index.html"), mainHome(buildBlogPost(post)));
   console.log(`  /blog/${post.slug}/`); count++;
 }
 
