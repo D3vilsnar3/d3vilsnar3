@@ -1,7 +1,7 @@
 ---
 title: Rust refused to build my homelab health checker
 slug: rust-refused-to-build-my-health-checker
-date: 2026-12-28
+date: 2026-12-12
 tags: rust, software-engineering, homelab
 summary: A 60-line health checker for my homelab never compiled the way I first wrote it. What the compiler caught, where Rust earns its keep, and where I would still reach for Python.
 ---
