@@ -1,7 +1,7 @@
 ---
 title: My homelab is three machines I already owned
 slug: why-a-homelab-matters-now
-date: 2026-12-28
+date: 2025
 tags: homelab, self-hosting, hardware, tailscale
 summary: Bits, Nightfall and Daybreak, joined by Tailscale, and why running your own hardware matters more as services and parts get pricier.
 ---
