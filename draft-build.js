@@ -480,7 +480,7 @@ ${capItems.map(c => `        <div><h3>${c.t}</h3><p>${c.d}</p></div>`).join("\n"
       ${contactHTML()}`, "short", { href:"/contact/", figs:false });
 
   const aboutSec = sec("about", aboutBlock(aboutRaw()), "short", { href:"/about/", figs:false });
-  const body = [heroSec, statsSec, expSec, systemsSec, capsSec, aboutSec, blogSec, contactSec].filter(Boolean).join("\n\n");
+  const body = [heroSec, statsSec, systemsSec, expSec, capsSec, aboutSec, blogSec, contactSec].filter(Boolean).join("\n\n");
   return shell(
     `${NAME} — Senior Automation & AI Systems Engineer`,
     "Govind Pradeep — Senior Automation & AI Systems Engineer. Builds systems that act on their own.",
