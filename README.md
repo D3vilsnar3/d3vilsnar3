@@ -2,9 +2,9 @@
 
 <div align="center">
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=20&pause=1200&color=C9D1D9&center=true&vCenter=true&width=620&lines=%24+whoami+%E2%86%92+builder.+automator.;Autonomous+agents+%C2%B7+computer+vision+%C2%B7+pipelines;Systems+that+stop+needing+me.)](https://d3vilsnare3.com)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=20&pause=1200&color=C9D1D9&center=true&vCenter=true&width=620&lines=%24+whoami+%E2%86%92+builder.+automator.;Autonomous+agents+%C2%B7+computer+vision+%C2%B7+pipelines;Systems+that+stop+needing+me.)](https://d3vilsnar3.com)
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-d3vilsnare3.com-0d1117?style=for-the-badge&logo=safari&logoColor=white)](https://d3vilsnare3.com)
+[![Portfolio](https://img.shields.io/badge/Portfolio-d3vilsnar3.com-0d1117?style=for-the-badge&logo=safari&logoColor=white)](https://d3vilsnar3.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-devilasenare-0d1117?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/devilasenare)
 [![Work GitHub](https://img.shields.io/badge/Work_GitHub-G0vind--ae-0d1117?style=for-the-badge&logo=github&logoColor=white)](https://github.com/G0vind-ae)
 [![Email](https://img.shields.io/badge/Email-Get_in_touch-0d1117?style=for-the-badge&logo=gmail&logoColor=white)](mailto:govindpradeep1998@gmail.com)
@@ -64,7 +64,7 @@ I build **autonomous systems that run in production**, not demos: browser agents
 **⛳ Launch Monitor ML Suite**
 - Collect → engineer features → train → ship to iOS via CoreML
 
-More write-ups on the [portfolio](https://d3vilsnare3.com).
+More write-ups on the [portfolio](https://d3vilsnar3.com).
 
 ---
 
@@ -86,7 +86,7 @@ More write-ups on the [portfolio](https://d3vilsnare3.com).
 
 | | |
 |---|---|
-| Portfolio | [d3vilsnare3.com](https://d3vilsnare3.com) |
+| Portfolio | [d3vilsnar3.com](https://d3vilsnar3.com) |
 | Work GitHub | [@G0vind-ae](https://github.com/G0vind-ae) |
 | LinkedIn | [linkedin.com/in/devilasenare](https://www.linkedin.com/in/devilasenare) |
 | Email | govindpradeep1998@gmail.com |
